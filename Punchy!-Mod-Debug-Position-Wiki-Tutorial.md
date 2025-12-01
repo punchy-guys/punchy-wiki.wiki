@@ -1,7 +1,6 @@
 ### This guide explains how to activate the `debugPosition` feature in the Punchy mod and how to use its associated keybinds for in-game model tuning.
 
-<img src="https://github.com/user-attachments/assets/2d80643a-bc2b-4c76-ba05-20c27e7b50e9" width="40%"/>
-
+<img src="https://github.com/user-attachments/assets/16906447-9fa9-4023-b472-4c501ed0337d" width="40%"/>
 
 ## 1. Activating Debug Position
 
