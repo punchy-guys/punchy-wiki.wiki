@@ -36,6 +36,7 @@ your-resourcepack/
 │ ...
 └─ assets/
   └─ punchy/
+   └─ punchy/
     └─ compat/
       └─ <any_name>.json ← Paste your creator_tuning_helper.json content here
 ```
