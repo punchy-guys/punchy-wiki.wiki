@@ -17,7 +17,7 @@ This system provides:
 You don't need to write JSON manually! Punchy includes a built-in developer tool to position items in-game and export the changes.
 
 1.  **Enable Debug Mode:** Run `/punchy debugposition true`.
-2.  **Adjust in Real-Time:** Use the keypad/arrow keys (see the [Debug Position Wiki](DEBUG_POSITION_WIKI.md) for full controls).
+2.  **Adjust in Real-Time:** Use the keypad/arrow keys (see the [Debug Position Wiki](https://github.com/punchy-mod/punchy-wiki/wiki/Punchy!-Mod-Debug-Position-Wiki-Tutorial) for full controls).
     *   Move items with `ITEM_KIND` (Group) or `ITEM_SPECIFIC`.
     *   Move arms with `ARM_KIND` or `ARM_SPECIFIC`.
 3.  **Save (F6):** Press `F6` to save your changes.
