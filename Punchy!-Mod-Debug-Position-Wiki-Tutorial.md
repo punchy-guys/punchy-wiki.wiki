@@ -30,27 +30,51 @@ You can toggle or set the `debugPosition` state using a simple chat command.
 
 Once `debugPosition` is active, a set of developer-only keybinds become active, allowing you to manipulate model transforms in real-time. These keybinds are categorized under "Punchy Tuning" in your Minecraft controls settings.
 
-**Note:** Changes made via keybinds are not saved automatically. Remember to use the `Save Tuning` keybind regularly.
+### Navigation & Context Logic
+
+The system uses a "Context" and "Specificity" model for navigation:
+
+*   **Context:** Determines *what* object you are editing: the **ITEM** held in your hand or the **ARM** holding it.
+*   **Specificity:** Determines *how broadly* your changes apply:
+    *   **KIND (Group):** Applies to all items of that type (e.g., "All Swords", "All Axes").
+    *   **SPECIFIC:** Applies *only* to the exact item ID you are holding (e.g., `minecraft:diamond_sword` only).
+    *   **GLOBAL:** Applies to *everything* (e.g., moves every single item or every single arm).
 
 ### Keybind Categories and Default Mappings
 
 | Keybind Category    | Keybind Name                   | Default Key   | Description                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | :------------------ | :----------------------------- | :------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Navigation / Target Selection** | `Next Kind`                    | `INSERT`      | **Cycles to the next item `ToolKind`** (e.g., SWORD, AXE, PICKAXE). Only applies when `Target` is `ITEM_KIND`. You will need to hold an item of the desired kind to apply changes.                                                                                                                                                                                                                             |
-|                     | `Previous Kind`                | `HOME`        | **Cycles to the previous item `ToolKind`**. Only applies when `Target` is `ITEM_KIND`.                                                                                                                                                                                                                                                                                                                                            |
-|                     | `Toggle Target`                | `PAGE UP`     | **Cycles through the active tuning target:** <br>- `ITEM_KIND`: Adjusts all items of a specific category (e.g., all swords). <br>- `ITEM_SPECIFIC`: Adjusts a specific item by its ID (e.g., `minecraft:diamond_sword`). Auto-selects the item you are holding. <br>- `ITEM_GLOBAL`: Adjusts all items globally. <br>- `ARM`: Adjusts the player's arm model. <br>- `ARM_MESH`: Adjusts the arm mesh (the 3D model of the arm). |
+| **Navigation**      | `Toggle Context`               | `INSERT`      | **Switches between ITEM and ARM context.** <br>Example: If you are editing `ITEM_KIND` (Sword Group), pressing `Insert` switches to `ARM_KIND` (Arm settings for Sword Group).                                                                                                                                                                                                                                                        |
+|                     | `Toggle Specificity`           | `PAGE UP`     | **Cycles through specificity levels:** <br>`KIND` (Group) -> `SPECIFIC` (Item ID) -> `GLOBAL`. <br>*(Note: In Arm context, includes `ARM_MESH` for the 3D model mesh itself)*.                                                                                                                                                                                                                                                      |
+|                     | `Cycle Kind / Type`            | `HOME`        | **Cycles through available Tool Kinds** (e.g., SWORD -> AXE -> PICKAXE). <br>**Special Function in `ARM_SPECIFIC` Mode:** Changes the *Arm Kind* associated with the specific item you are holding. For example, you can make a specific sword use the "Axe" arm positioning logic by cycling to "AXE" while holding it.                                                                                                            |
 |                     | `Toggle Hand`                  | `PAGE DOWN`   | **Toggles between adjusting the `MAIN_HAND` and `OFF_HAND`**.                                                                                                                                                                                                                                                                                                                                                                     |
-| **Adjustment Mode / Axis Selection** | `Cycle Mode`                   | `DELETE`      | **Cycles through adjustment modes:** <br>- `TRANSLATE`: Modifies position (offsets). <br>- `ROTATE`: Modifies rotation. <br>- `SCALE`: Modifies size. <br>- `PIVOT`: Modifies the pivot point for transformations.                                                                                                                                                                                                 |
+| **Adjustment Mode** | `Cycle Mode`                   | `DELETE`      | **Cycles through adjustment modes:** <br>- `TRANSLATE`: Modifies position (offsets). <br>- `ROTATE`: Modifies rotation. <br>- `SCALE`: Modifies size. <br>- `PIVOT`: Modifies the pivot point for transformations.                                                                                                                                                                                                 |
 |                     | `Cycle Axis`                   | `END`         | **Cycles through the `X`, `Y`, `Z` axes** for `TRANSLATE`, `ROTATE`, and `PIVOT` modes.                                                                                                                                                                                                                                                                                                                                           |
+|                     | `Direct Axis Selection`        | `NumPad 4,5,6`| Directly selects X (4), Y (5), or Z (6) axis.                                                                                                                                                                                                                                                                                                                                                                                       |
 | **Applying Adjustments** | `Increase Value`               | `UP ARROW`    | **Increases the selected value** (offset, rotation, scale, or pivot) along the current axis. <br>- Hold `Sprint` (default `Ctrl`) for 5x larger steps. <br>- Hold `Shift` for 0.2x smaller steps.                                                                                                                                                                                                                           |
 |                     | `Decrease Value`               | `DOWN ARROW`  | **Decreases the selected value** (offset, rotation, scale, or pivot) along the current axis. <br>- Hold `Sprint` (default `Ctrl`) for 5x larger steps. <br>- Hold `Shift` for 0.2x smaller steps.                                                                                                                                                                                                                           |
-| **Saving / Resetting** | `Save Tuning`                  | `F6`          | **Saves all current tuning settings** to your `config/punchy/punchy_tuning.json` file. These changes will persist across game sessions.                                                                                                                                                                                                                                                                                |
-|                     | `Reset Current Target`         | `R`           | **Resets the adjustments for the currently selected target** (e.g., if `ITEM_KIND` and `SWORD` are selected, only swords will be reset).                                                                                                                                                                                                                                                                                        |
+| **Saving / Resetting** | `Save Tuning`                  | `F6`          | **Saves your session changes.** <br>1. Updates your local `config/punchy/punchy_tuning.json`. <br>2. **Crucially**, it generates `config/punchy/creator_tuning_helper.json`. This file contains *only* the Item and Item Specific changes made in the current session, formatted perfectly for copy-pasting into a Resource Pack compat file.                                                                                                                                                                                                                                                                                |
+|                     | `Reset Current Target`         | `R`           | **Resets the adjustments for the currently selected target only.**                                                                                                                                                                                                                                                                                        |
+
+### Workflow Example
+
+1.  **Enter Debug Mode:** `/punchy debugposition true`
+2.  **Select Target:** Hold the item you want to edit (e.g., a Sword).
+3.  **Adjust Item Group:**
+    *   Target is `ITEM_KIND` (default).
+    *   Use `Delete` to pick `TRANSLATE` or `ROTATE`.
+    *   Use Arrows to move the item group.
+4.  **Adjust Specific Item:**
+    *   Press `Page Up` to switch to `ITEM_SPECIFIC`.
+    *   Move the specific item.
+5.  **Adjust Arm for that Item:**
+    *   Press `Insert` to switch context to `ARM_SPECIFIC` (or `ARM_KIND`).
+    *   Move the arm. The item will follow the arm naturally.
+6.  **Save:** Press `F6`.
+7.  **Export:** Check `config/punchy/creator_tuning_helper.json` to get your clean changes to put in your Resource Pack.
 
 ### Tips for Tuning
 
-*   **Watch the in-game toast messages:** The mod provides small toast messages in the top left corner of the screen (similar to advancement pop-ups) that indicate the current tuning target, mode, axis, and the value of the last adjustment.
-*   **Select items:** When tuning `ITEM_KIND` or `ITEM_SPECIFIC`, make sure you are holding the relevant item in the selected hand for auto-selection to work effectively.
-*   **Experiment:** The best way to understand the effects of each parameter is to try them out!
-
-Feel free to share your custom tuning profiles with others!
+*   **Watch the Toast Messages:** The mod provides pop-up messages indicating exactly what you are editing (e.g., "Tuning item-specific [minecraft:diamond_sword | MAIN]").
+*   **Arm Inheritance:** When you edit an Arm Group or Specific Arm, the item "sticks" to it. This makes positioning much easier you don't need to re align the item after moving the arm.
+*   **Creator Helper:** Always use the `creator_tuning_helper.json` if you are making a Resource Pack. It saves you from cleaning up the main config file manually.
