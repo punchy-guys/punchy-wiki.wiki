@@ -2,22 +2,23 @@
   <img src="https://cdn.modrinth.com/data/8aoMKplv/images/81fcb56d7fc54db831facf5febbdd1e021bb7fcc.gif" width="300">
 </p>
 
-<p align="center">
- <b> Welcome to the Punchy wiki. <br> Here you can find compatibility guides, tuning tools, and animation references for resource pack creators. </b>
-</p>
+# Welcome to the Punchy! Wiki
 
+This wiki contains documentation for the Punchy! mod, including how to create compatibility resource packs, use the in-game debug tools, and configure custom animations.
 
-## English
+Please select your language below or use the sidebar for navigation.
+
+### [🇺🇸 English](Punchy!-Resource-Pack-Compatibility-Guide-EN-US.md)
 * [Resource Pack Compatibility Guide](Punchy!-Resource-Pack-Compatibility-Guide-EN-US.md)
-* [Custom Animation and Tuning System](Specific-Animation-&-More-Tuning-System-EN-US.md)
-* [Debug Position and Tuning Guide](Punchy!-Mod-Debug-Position-EN-US.md)
+* [Debug Position & Tuning Guide](Punchy!-Mod-Debug-Position-EN-US.md)
+* [Animation & Tuning System](Specific-Animation-&-More-Tuning-System-EN-US.md)
 
-## Português
+### [🇧🇷 Português](Punchy!-Resource-Pack-Compatibility-Guide-PT-BR.md)
 * [Guia de Compatibilidade para Resource Packs](Punchy!-Resource-Pack-Compatibility-Guide-PT-BR.md)
-* [Sistema de Animações Custom e Ajustes](Specific-Animation-&-More-Tuning-System-PT-BR.md)
 * [Tutorial de Debug Position e Tuning](Punchy!-Mod-Debug-Position-PT-BR.md)
+* [Sistema de Animações Custom e Ajustes](Specific-Animation-&-More-Tuning-System-PT-BR.md)
 
-## Español
+### [🇪🇸 Español](Punchy!-Resource-Pack-Compatibility-Guide-ES-ES.md)
 * [Guía de Compatibilidad para Paquetes de Recursos](Punchy!-Resource-Pack-Compatibility-Guide-ES-ES.md)
+* [Tutorial de Posición de Depuración y Ajuste](Punchy!-Mod-Debug-Position-ES-ES.md)
 * [Sistema de Animaciones Personalizadas y Ajustes](Specific-Animation-&-More-Tuning-System-ES-ES.md)
-* [Tutorial de posición de depuración y ajuste](Punchy!-Mod-Debug-Position-ES-ES.md)
