@@ -127,14 +127,3 @@ Example:
 Sound rules:
 * Punchy looks for `assets/punchy/sounds/animationssounds/<name>.ogg`.
 * If you add new sound names, include `assets/punchy/sounds.json` in your pack so Minecraft knows the sound event.
-
-## Minimal override example
-```json
-{
-  "format_version": "1.8.0",
-  "animations": {
-    "attack": { "loop": false },
-    "attack_2": { "loop": false }
-  }
-}
-```
