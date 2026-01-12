@@ -1,6 +1,6 @@
 [🇺🇸 English](Punchy!-Mod-Debug-Position-EN-US.md) | [🇧🇷 Português](Punchy!-Mod-Debug-Position-PT-BR.md) | [🇪🇸 Español](Punchy!-Mod-Debug-Position-ES-ES.md)
 
-# Tutorial de posición de depuración y ajuste (Debug Position & Tuning)
+# Tutorial de posición de depuración y ajuste
 
 Esta guía explica cómo activar la "posición de depuración" (debug position) y cómo usar las combinaciones de teclas de ajuste para editar ítems y brazos dentro del juego.
 
