@@ -8,11 +8,16 @@
 
 
 ## English
-* [Resource Pack Compatibility Guide](https://github.com/punchy-mod/punchy-wiki/wiki/Punchy!-Resource-Pack-Compatibility-Guide-EN%E2%80%90US)
-* [Custom Animation and Tuning System](https://github.com/punchy-mod/punchy-wiki/wiki/Specific-Animation-&-More-Tuning-System-EN%E2%80%90US)
-* [Debug Position and Tuning Guide](https://github.com/punchy-mod/punchy-wiki/wiki/Punchy!-Mod-Debug-Position-EN%E2%80%90US)
+* [Resource Pack Compatibility Guide](Punchy!-Resource-Pack-Compatibility-Guide-EN-US.md)
+* [Custom Animation and Tuning System](Specific-Animation-&-More-Tuning-System-EN-US.md)
+* [Debug Position and Tuning Guide](Punchy!-Mod-Debug-Position-EN-US.md)
 
-## Portugues
-* [Guia de Compatibilidade para Resource Packs](https://github.com/punchy-mod/punchy-wiki/wiki/Punchy!-Resource-Pack-Compatibility-Guide-PT%E2%80%90BR)
-* [Sistema de Animacoes Custom e Ajustes](https://github.com/punchy-mod/punchy-wiki/wiki/Specific-Animation-&-More-Tuning-System-PT%E2%80%90BR)
-* [Tutorial de Debug Position e Tuning](https://github.com/punchy-mod/punchy-wiki/wiki/Punchy!-Mod-Debug-Position-PT%E2%80%90BR)
+## Português
+* [Guia de Compatibilidade para Resource Packs](Punchy!-Resource-Pack-Compatibility-Guide-PT-BR.md)
+* [Sistema de Animações Custom e Ajustes](Specific-Animation-&-More-Tuning-System-PT-BR.md)
+* [Tutorial de Debug Position e Tuning](Punchy!-Mod-Debug-Position-PT-BR.md)
+
+## Español
+* [Guía de Compatibilidad para Paquetes de Recursos](Punchy!-Resource-Pack-Compatibility-Guide-ES-ES.md)
+* [Sistema de Animaciones Personalizadas y Ajustes](Specific-Animation-&-More-Tuning-System-ES-ES.md)
+* [Tutorial de posición de depuración y ajuste](Punchy!-Mod-Debug-Position-ES-ES.md)
