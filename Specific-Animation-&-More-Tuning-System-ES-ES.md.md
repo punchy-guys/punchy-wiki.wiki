@@ -1,6 +1,6 @@
 [🇺🇸 English](Specific-Animation-&-More-Tuning-System-EN-US.md) | [🇧🇷 Português](Specific-Animation-&-More-Tuning-System-PT-BR.md) | [🇪🇸 Español](Specific-Animation-&-More-Tuning-System-ES-ES.md)
 
-Sistema de Animaciones Personalizadas y Ajustes
+# Sistema de Animaciones Personalizadas y Ajustes
 
 Esta página explica cómo agregar o sobrescribir animaciones mediante un paquete de recursos y cómo apuntar a ellas usando `customAnimation`.
 
