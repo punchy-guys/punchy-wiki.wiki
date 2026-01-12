@@ -1,6 +1,6 @@
 [🇺🇸 English](Punchy!-Resource-Pack-Compatibility-Guide-EN-US.md) | [🇧🇷 Português](Punchy!-Resource-Pack-Compatibility-Guide-PT-BR.md) | [🇪🇸 Español](Punchy!-Resource-Pack-Compatibility-Guide-ES-ES.md)
 
-Guía de Compatibilidad para Paquetes de Recursos de Punchy!
+# Guía de Compatibilidad para Paquetes de Recursos de Punchy!
 
 Cómo los creadores de paquetes de recursos pueden anular las transformaciones de ítems y brazos solo cuando Punchy está activo.
 
