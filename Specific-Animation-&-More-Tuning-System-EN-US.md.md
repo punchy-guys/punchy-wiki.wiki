@@ -1,25 +1,20 @@
-[🇺🇸 English](Specific-Animation-&-More-Tuning-System-EN-US.md) | [🇧🇷 Português](Specific-Animation-&-More-Tuning-System-PT-BR.md) | [🇪🇸 Español](Specific-Animation-&-More-Tuning-System-ES-ES.md)
-
 # Custom Animation and Tuning System
 
 This page explains how to add or override animations with a resource pack and how to target them from `customAnimation` entries in compat JSON.
 
 ## Animation file locations
-
 Punchy loads animations from these folders.
 
 First person animations:
 * Mod base file `assets/punchy/animations/player.animation.json`
 * Resource pack overrides and additions `assets/minecraft/punchy/animations/*.animation.json`
 
-## Merge rules
-
+### Merge rules
 Punchy always loads the base files first. After that it loads every other animation JSON file it can find and merges by clip name. If a later file defines a clip with the same name, that clip replaces the previous one. This means you can ship small files that only contain the clips you want to override.
 
 Reload with `F3 + T` after edits.
 
 ## CustomAnimation entries
-
 You can define `customAnimation` inside `item` or `itemSpecific`. The system is case insensitive and ignores spaces, hyphens, and underscores in the `type` field.
 
 Supported types and behavior:
@@ -60,8 +55,19 @@ Important details:
 * If the clip name does not exist, Punchy falls back to its default logic.
 * Only the first entry for a type is used, except `triggerable` which selects by key.
 
-## Triggerable keys
+## Dual handed per hand (suffixes) or no hand split
+This rule applies to any type (attack, mining, useItem, hand_in/out, falling_*, inspect, triggerable, etc).
 
+How it works:
+* If `name_left` or `name_right` exists, Punchy ignores `name` and picks the animation by the triggering hand.
+* If no suffix exists, Punchy uses `name` as-is.
+* If the chosen clip has the `dual_handed` effect, it plays with both hands regardless of which hand triggered it.
+
+Examples:
+* `mining_use_foward_left`/`mining_use_foward_right` override `mining_use_foward`.
+* Only `use_crossbow` + `dual_handed` = same animation for any hand.
+
+## Triggerable keys
 `triggerable` supports a `key` field. The resolver accepts many formats and normalizes input by removing spaces, hyphens, and underscores.
 
 Examples that work:
@@ -70,10 +76,9 @@ Examples that work:
 * `INSERT`, `HOME`, `PAGEUP`, `PAGEDOWN`, `END`
 * `NUMPAD5`, `KP5`, `KEY.KEYPAD.5`
 
-If multiple `triggerable` entries exist, Punchy selects the first entry with a matching key. If no key is defined, the first entry is used.
+If multiple triggerable entries exist, Punchy selects the first entry with a matching key. If no key is defined, the first entry is used.
 
 ## Hold on last frame
-
 Animations can mark the `loop` field as `hold_on_last_frame` to freeze at the final pose. This is useful for hold actions like shielding or sustained use.
 
 Example:
@@ -89,7 +94,6 @@ Example:
 ```
 
 ## Effects and timeline triggers
-
 Punchy reads effects from `effects`, `effect`, `events`, `event`, and also from `timeline` entries. You can place a single string, an array, or an object. Multiple effects can be separated by semicolons in one string.
 
 Useful built in effect names:
@@ -116,7 +120,6 @@ Timeline example:
 ```
 
 ## Sound effects
-
 You can play sounds from animation JSON with `sound_effects`.
 
 Example:
