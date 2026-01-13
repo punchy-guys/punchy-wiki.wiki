@@ -1,4 +1,4 @@
-### Documentation
+### Documentation (EN)
 * [Resource Pack Guide](Punchy!-Resource-Pack-Compatibility-Guide-EN-US.md)
 * [Debug Position](Punchy!-Mod-Debug-Position-EN-US.md)
 * [Animation System](Specific-Animation-&-More-Tuning-System-EN-US.md)
