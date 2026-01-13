@@ -1,25 +1,20 @@
-[🇺🇸 English](Specific-Animation-&-More-Tuning-System-EN-US.md) | [🇧🇷 Português](Specific-Animation-&-More-Tuning-System-PT-BR.md) | [🇪🇸 Español](Specific-Animation-&-More-Tuning-System-ES-ES.md)
-
 # Sistema de Animacoes Custom e Ajustes
 
 Esta pagina explica como adicionar ou sobrescrever animacoes via resource pack e como apontar para elas usando `customAnimation`.
 
 ## Onde colocar os arquivos de animacao
-
 O Punchy carrega animacoes destas pastas.
 
 Primeira pessoa:
 * Arquivo base do mod `assets/punchy/animations/player.animation.json`
 * Overrides e novas animacoes no pack `assets/minecraft/punchy/animations/*.animation.json`
 
-## Regras de merge
-
+### Regras de merge
 O Punchy sempre carrega os arquivos base primeiro. Depois ele carrega todos os outros arquivos encontrados e faz merge por nome de clip. Se um arquivo posterior tiver o mesmo nome, ele substitui o anterior. Assim voce pode criar arquivos pequenos com apenas os clips que quer trocar.
 
 Recarregue com `F3 + T` depois de editar.
 
 ## Entradas de customAnimation
-
 Voce pode definir `customAnimation` dentro de `item` ou `itemSpecific`. O sistema ignora maiusculas, espacos, hifens e underlines no campo `type`.
 
 Tipos suportados e comportamento:
@@ -60,8 +55,19 @@ Detalhes importantes:
 * Se o nome do clip nao existir, o Punchy usa o padrao.
 * Apenas a primeira entrada de cada tipo e usada, exceto `triggerable` que escolhe pela tecla.
 
-## Teclas para triggerable
+## Dual handed por mao (sufixos) ou sem diferenciar a mao
+Esta regra vale para qualquer tipo (attack, mining, useItem, hand_in/out, falling_*, inspect, triggerable, etc).
 
+Como funciona:
+* Se existir `nome_left` ou `nome_right`, o Punchy ignora `nome` e escolhe a animacao pela mao que disparou.
+* Se nao existir nenhum sufixo, o Punchy usa `nome` normalmente.
+* Se a animacao escolhida tiver o efeito `dual_handed`, ela roda com as duas maos (independente da mao que disparou).
+
+Exemplos:
+* `mining_use_foward_left`/`mining_use_foward_right` substituem `mining_use_foward`.
+* Somente `use_crossbow` + `dual_handed` = mesma animacao para qualquer mao.
+
+## Teclas para triggerable
 `triggerable` aceita o campo `key`. O resolvedor aceita varios formatos e normaliza removendo espacos, hifens e underlines.
 
 Exemplos validos:
@@ -70,10 +76,9 @@ Exemplos validos:
 * `INSERT`, `HOME`, `PAGEUP`, `PAGEDOWN`, `END`
 * `NUMPAD5`, `KP5`, `KEY.KEYPAD.5`
 
-Se houver varias entradas `triggerable`, o Punchy usa a primeira que bate com a tecla. Se nao houver `key`, ele usa a primeira entrada.
+Se houver varias entradas triggerable, o Punchy usa a primeira que bate com a tecla. Se nao houver `key`, ele usa a primeira entrada.
 
 ## Hold on last frame
-
 A animacao pode usar `loop` com o valor `hold_on_last_frame` para congelar no ultimo frame. Isso e util para acoes de manter, como escudo.
 
 Exemplo:
@@ -89,7 +94,6 @@ Exemplo:
 ```
 
 ## Efeitos e timeline
-
 O Punchy le efeitos dos campos `effects`, `effect`, `events`, `event` e tambem de `timeline`. Voce pode usar string unica, array ou objeto. Em uma string, varios efeitos podem ser separados por ponto e virgula.
 
 Efeitos uteis:
@@ -116,7 +120,6 @@ Exemplo de timeline:
 ```
 
 ## Sound effects
-
 Voce pode tocar sons via `sound_effects`.
 
 Exemplo:
