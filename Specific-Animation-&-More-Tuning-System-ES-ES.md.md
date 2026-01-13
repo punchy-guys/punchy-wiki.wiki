@@ -1,41 +1,35 @@
-[🇺🇸 English](Specific-Animation-&-More-Tuning-System-EN-US.md) | [🇧🇷 Português](Specific-Animation-&-More-Tuning-System-PT-BR.md) | [🇪🇸 Español](Specific-Animation-&-More-Tuning-System-ES-ES.md)
+# Custom Animation and Tuning System (ES)
 
-# Sistema de Animaciones Personalizadas y Ajustes
+Esta pagina explica como agregar o sobrescribir animaciones con un resource pack y como apuntarlas desde entradas `customAnimation` en JSON de compatibilidad.
 
-Esta página explica cómo agregar o sobrescribir animaciones mediante un paquete de recursos y cómo apuntar a ellas usando `customAnimation`.
-
-## Dónde colocar los archivos de animación
-
+## Animation file locations
 Punchy carga animaciones desde estas carpetas.
 
 Animaciones en primera persona:
-* Archivo base del mod: `assets/punchy/animations/player.animation.json`
-* Sobrescrituras y adiciones en el paquete de recursos: `assets/minecraft/punchy/animations/*.animation.json`
+* Archivo base del mod `assets/punchy/animations/player.animation.json`
+* Overrides y nuevas animaciones en el pack `assets/minecraft/punchy/animations/*.animation.json`
 
-## Reglas de fusión
+### Reglas de merge
+Punchy siempre carga primero los archivos base. Despues carga todos los demas archivos de animacion y hace merge por nombre de clip. Si un archivo posterior define un clip con el mismo nombre, reemplaza al anterior. Asi puedes enviar archivos pequenos con solo los clips que quieres cambiar.
 
-Punchy siempre carga primero los archivos base. Después carga todos los demás archivos de animación JSON que encuentra y los fusiona por nombre de clip. Si un archivo posterior define un clip con el mismo nombre, ese clip reemplaza al anterior.
-Esto significa que puedes enviar archivos pequeños que solo contengan los clips que deseas sobrescribir.
+Recarga con `F3 + T` despues de editar.
 
-Recarga con `F3 + T` después de editar.
-
-## Entradas de CustomAnimation
-
-Puedes definir `customAnimation` dentro de `item` o `itemSpecific`. El sistema no distingue entre mayúsculas y minúsculas e ignora espacios, guiones y guiones bajos en el campo `type`.
+## Entradas de customAnimation
+Puedes definir `customAnimation` dentro de `item` o `itemSpecific`. El sistema no distingue mayusculas y ignora espacios, guiones y guiones bajos en el campo `type`.
 
 Tipos soportados y comportamiento:
-* `attack`: usa una lista de combos en orden `var_1`, `var_2`, `var_3`
-* `mining`: usa un único clip desde `name` o `var_1`
-* `useItem`: usa un único clip desde `name` o `var_1`
-* `hand_in`: usa un único clip al cambiar al ítem
-* `hand_out`: usa un único clip al cambiar a otro ítem
-* `falling_on_ground`: se reproduce en bucle mientras cae hacia el suelo
-* `falling_on_water`: se reproduce en bucle mientras cae hacia el agua, si falta usa `falling_on_ground`
-* `inspect`: se reproduce con la tecla de inspección
-* `triggerable`: se reproduce con una tecla personalizada
-* `idle`: se usa solo para modelos de ítems animados
+* `attack` usa un combo en orden `var_1`, `var_2`, `var_3`
+* `mining` usa un solo clip por `name` o `var_1`
+* `useItem` usa un solo clip por `name` o `var_1`
+* `hand_in` suena al cambiar al item
+* `hand_out` suena al cambiar fuera del item
+* `falling_on_ground` reproduce en loop al caer hacia el suelo
+* `falling_on_water` reproduce en loop al caer hacia el agua, si no existe usa `falling_on_ground`
+* `inspect` reproduce con la tecla de inspeccion
+* `triggerable` reproduce con una tecla definida
+* `idle` se usa solo para modelos de item animados
 
-Ejemplo con múltiples tipos:
+Ejemplo con varios tipos:
 ```json
 {
   "itemSpecific": {
@@ -57,25 +51,35 @@ Ejemplo con múltiples tipos:
 ```
 
 Detalles importantes:
-* `useItem` es el único tipo válido para uso. El antiguo nombre `use` es ignorado.
-* Si el nombre del clip no existe, Punchy vuelve a su lógica predeterminada.
-* Solo se usa la primera entrada para un tipo, excepto `triggerable` que selecciona por tecla.
+* `useItem` es el unico tipo valido para uso. El antiguo `use` se ignora.
+* Si el nombre del clip no existe, Punchy aplica su logica por defecto.
+* Solo se usa la primera entrada de cada tipo, excepto `triggerable` que elige por la tecla.
 
-## Teclas activables (Triggerable keys)
+## Dual handed por mano (sufijos) o sin diferenciar la mano
+Esta regla aplica a cualquier tipo (attack, mining, useItem, hand_in/out, falling_*, inspect, triggerable, etc).
 
-`triggerable` soporta un campo `key`. El resolutor acepta muchos formatos y normaliza la entrada eliminando espacios, guiones y guiones bajos.
+Como funciona:
+* Si existe `name_left` o `name_right`, Punchy ignora `name` y elige la animacion por la mano que disparo.
+* Si no existe ningun sufijo, Punchy usa `name` tal cual.
+* Si el clip elegido tiene el efecto `dual_handed`, se reproduce con ambas manos sin importar cual mano disparo.
 
-Ejemplos que funcionan:
+Ejemplos:
+* `mining_use_foward_left`/`mining_use_foward_right` reemplazan `mining_use_foward`.
+* Solo `use_crossbow` + `dual_handed` = misma animacion para cualquier mano.
+
+## Teclas para triggerable
+`triggerable` acepta el campo `key`. El resolvedor acepta varios formatos y normaliza quitando espacios, guiones y guiones bajos.
+
+Ejemplos validos:
 * `G`, `H`, `1`, `0`
 * `F1` a `F25`
 * `INSERT`, `HOME`, `PAGEUP`, `PAGEDOWN`, `END`
 * `NUMPAD5`, `KP5`, `KEY.KEYPAD.5`
 
-Si existen múltiples entradas `triggerable`, Punchy selecciona la primera entrada con una tecla coincidente. Si no se define ninguna tecla, se usa la primera entrada.
+Si hay varias entradas triggerable, Punchy usa la primera que coincide con la tecla. Si no hay `key`, usa la primera entrada.
 
-## Mantener en el último frame (Hold on last frame)
-
-Las animaciones pueden marcar el campo `loop` como `hold_on_last_frame` para congelarse en la pose final. Esto es útil para acciones de mantener como cubrirse con escudo o uso sostenido.
+## Hold on last frame
+Las animaciones pueden usar `loop` con el valor `hold_on_last_frame` para congelar en el ultimo frame. Esto es util para acciones de mantener, como el escudo.
 
 Ejemplo:
 ```json
@@ -89,20 +93,19 @@ Ejemplo:
 }
 ```
 
-## Efectos y disparadores de línea de tiempo
+## Effects and timeline triggers
+Punchy lee efectos desde `effects`, `effect`, `events`, `event` y tambien desde `timeline`. Puedes usar string unico, array u objeto. Varios efectos pueden separarse por punto y coma en un string.
 
-Punchy lee efectos desde `effects`, `effect`, `events`, `event`, y también desde entradas de `timeline`. Puedes colocar una cadena única, un arreglo o un objeto. Múltiples efectos pueden separarse por punto y coma en una sola cadena.
+Efectos utiles:
+* `dual_handed` permite animar las dos manos
+* `disable_tuning` desactiva el tuning del item durante el clip
+* `disable_arm_tuning` desactiva el tuning del brazo durante el clip
+* `start_mesh_animation`, `loadstart`, `load_start` ayudan en el control de la animacion de uso
+* `left_switch_item_<id>` y `right_switch_item_<id>` cambian el item renderizado
+* `hide_left_switch_item` y `hide_right_switch_item` esconden el item
+* `hide_item` esconde la off hand durante clips dual handed
 
-Nombres de efectos incorporados útiles:
-* `dual_handed`: permite que ambas manos se animen
-* `disable_tuning`: deshabilita el ajuste del ítem durante el clip
-* `disable_arm_tuning`: deshabilita el ajuste del brazo durante el clip
-* `start_mesh_animation`, `loadstart`, `load_start`: permiten lógica de supresión de animación de uso
-* `left_switch_item_<id>` y `right_switch_item_<id>`: cambian el ítem renderizado durante el clip
-* `hide_left_switch_item` y `hide_right_switch_item`: ocultan un ítem del brazo
-* `hide_item`: oculta la mano secundaria durante clips a dos manos
-
-Ejemplo de línea de tiempo:
+Ejemplo de timeline:
 ```json
 {
   "animations": {
@@ -116,9 +119,8 @@ Ejemplo de línea de tiempo:
 }
 ```
 
-## Efectos de sonido
-
-Puedes reproducir sonidos desde el JSON de animación con `sound_effects`.
+## Sound effects
+Puedes reproducir sonidos con `sound_effects`.
 
 Ejemplo:
 ```json
@@ -135,5 +137,5 @@ Ejemplo:
 ```
 
 Reglas de sonido:
-* Punchy busca en `assets/punchy/sounds/animationssounds/<nombre>.ogg`.
-* Si agregas nuevos nombres de sonido, incluye `assets/punchy/sounds.json` en tu paquete para que Minecraft conozca el evento de sonido.
+* Punchy busca en `assets/punchy/sounds/animationssounds/<name>.ogg`.
+* Si agregas nuevos nombres, incluye `assets/punchy/sounds.json` en tu pack para registrar el evento.
