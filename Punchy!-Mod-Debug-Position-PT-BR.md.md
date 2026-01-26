@@ -2,83 +2,77 @@
 
 # Tutorial de debug position e tuning
 
-Este guia explica como ativar o debug position e como usar os atalhos para ajustar itens e braços dentro do jogo.
+Esta pagina mostra como ativar o debug position e como ajustar itens e bracos no jogo.
 
 ## 1. Ativar debug position
-
-Use o comando abaixo para alternar o modo.
-`/punchy debugposition`
-
-Quando o debug position esta desligado, os atalhos nao funcionam.
+Use este comando no chat:
+```
+/punchy debugposition
+```
+Se o debug position estiver desligado, os atalhos nao fazem nada.
 
 ## 2. O que voce pode editar
-
-O sistema tem contexto e especificidade.
-
-Contextos:
+Voce pode editar tres contextos:
 * Transform do item
 * Transform do braco
-* Arm mesh do Punchy
-* Proxies de chest, fluid e enchant particle
+* Arm mesh do braco
 
-Especificidade:
+Voce tambem escolhe a especificidade:
 * Grupo por ToolKind
 * Item especifico
-* Global
+* Valores globais
 
-A mensagem na tela mostra alvo, selecao, mao, modo e eixo atuais.
+O texto na tela mostra alvo, mao, modo e eixo atuais.
 
 ## 3. Atalhos padrao
+Voce pode mudar em Controles na categoria Punchy Tuning.
 
-Esses atalhos ficam na categoria Punchy Tuning e podem ser remapeados.
-
-Navegacao:
+Navegacao
 * Alternar contexto: `INSERT`
 * Alternar especificidade: `PAGE UP`
 * Trocar tipo ou grupo: `HOME`
 * Alternar mao: `PAGE DOWN`
 
-Modo de ajuste:
+Modo de ajuste
 * Alternar modo: `DELETE`
 * Alternar eixo: `END`
 * Definir eixo direto: `NUMPAD 4`, `NUMPAD 5`, `NUMPAD 6`
 
-Aplicar ajuste:
+Aplicar mudancas
 * Aumentar valor: `UP ARROW`
 * Diminuir valor: `DOWN ARROW`
-* Segure `Sprint` para 5x
-* Segure `Shift` para 0.2x
+* Segure Sprint para 5x
+* Segure Shift para 0.2x
 
-Salvar e resetar:
+Salvar e resetar
 * Salvar tuning: `F6`
 * Resetar alvo atual: `R`
 * Espelhar alvo atual: `F8`
 
-## 4. Detalhes de contexto
+## 4. Como os contextos funcionam
+* ITEM move o item.
+* ARM move o braco e o item acompanha.
+* ARM MESH move apenas a malha do braco e nao move o item.
 
-* `ITEM` ajusta o item.
-* `ARM` ajusta o braco.
-* `ARM MESH` ajusta apenas a malha do braco, sem mover o item.
-* `CHEST PROXY`, `FLUID PROXY` e `ENCHANT PROXY` ajustam renders especiais.
+## 5. Como a especificidade funciona
+* GROUP aplica para um ToolKind inteiro ou um grupo custom.
+* SPECIFIC aplica apenas ao item na sua mao.
+* GLOBAL aplica para tudo.
 
-## 5. Detalhes de especificidade
-
-* `GROUP` aplica ao ToolKind inteiro.
-* `SPECIFIC` aplica ao item que voce esta segurando.
-* `GLOBAL` aplica a todos.
-
-No modo `ARM SPECIFIC`, pressionar `HOME` muda o `armKind` do item que voce esta segurando.
+No modo ARM SPECIFIC, pressionar `HOME` muda o armKind do item na mao.
 
 ## 6. Salvar e exportar
+Pressione `F6` para salvar em:
+`config/punchy/punchy_tuning.json`
 
-`F6` salva em `config/punchy/punchy_tuning.json`.
+O Punchy tambem cria:
+`config/punchy/creator_tuning_helper.json`
 
-Ele tambem grava `config/punchy/creator_tuning_helper.json`, que contem apenas mudanças de `item` e `itemSpecific` desta sessao. Esse arquivo ja esta pronto para colar no compat do resource pack.
+Esse arquivo contem apenas `item` e `itemSpecific`. Voce pode colar direto no compat do resource pack.
 
-Se voce ajustou arm mesh ou proxies, copie esses blocos do `punchy_tuning.json`.
+Se voce editou arm mesh, copie esses trechos do `punchy_tuning.json`.
 
 ## 7. Dicas
-
 * Use `F3 + T` para recarregar o resource pack depois de editar JSON.
-* O modo de pivot so funciona para itens.
-* As mensagens na tela ajudam a confirmar o alvo atual.
+* O modo pivot afeta apenas o item.
+* O texto na tela ajuda a confirmar o alvo atual.
