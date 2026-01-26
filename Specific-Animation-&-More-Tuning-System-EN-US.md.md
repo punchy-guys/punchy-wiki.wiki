@@ -19,8 +19,8 @@ This is the simple flow. You will get the bbmodel and the default animation JSON
 
 Downloads
 ```
-https://github.com/punchy-mod/punchy-wiki/blob/main/player.animation.json
-https://github.com/punchy-mod/punchy-wiki/blob/main/punchy-player.geo.bbmodel
+[Download player.animation.json](https://raw.githubusercontent.com/punchy-mod/punchy-wiki/main/player.animation.json)
+[Download punchy-player.geo.bbmodel](https://raw.githubusercontent.com/punchy-mod/punchy-wiki/main/punchy-player.geo.bbmodel)
 ```
 
 1. Open the Punchy bbmodel in Blockbench.
