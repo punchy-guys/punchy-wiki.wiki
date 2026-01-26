@@ -17,9 +17,9 @@ Recarregue com `F3 + T` depois de editar.
 ## Usando o bbmodel do Punchy
 Este é o fluxo simplificado. Você receberá o bbmodel e o JSON de animação padrão do Punchy.
 
-[Baixar player.animation.json (Download Direto)](https://github.com/punchy-mod/punchy-wiki/raw/main/player.animation.json)
+<a href="https://raw.githubusercontent.com/punchy-mod/punchy-wiki/main/player.animation.json" download>Clique aqui para baixar o player.animation.json</a>
 
-[Baixar punchy-player.geo.bbmodel (Download Direto)](https://github.com/punchy-mod/punchy-wiki/raw/main/punchy-player.geo.bbmodel)
+<a href="https://raw.githubusercontent.com/punchy-mod/punchy-wiki/main/punchy-player.geo.bbmodel" download>Clique aqui para baixar o punchy-player.geo.bbmodel</a>
 
 ---
 
