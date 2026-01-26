@@ -20,15 +20,15 @@ This wiki contains documentation for the **Punchy!** mod.
 
 <table align="center">
 <tr>
-<td align="center" width="200"><a href="EN-US/Punchy!-Resource-Pack-Compatibility-Guide-EN-US">🇺🇸 English</a></td>
-<td align="center" width="200"><a href="PT-BR/Punchy!-Resource-Pack-Compatibility-Guide-PT-BR">🇧🇷 Português</a></td>
-<td align="center" width="200"><a href="ES-ES/Punchy!-Resource-Pack-Compatibility-Guide-ES-ES">🇪🇸 Español</a></td>
-<td align="center" width="200"><a href="FR-FR/Punchy!-Resource-Pack-Compatibility-Guide-FR-FR">🇫🇷 Français</a></td>
+<td align="center" width="200"><a href="Punchy!-Resource-Pack-Compatibility-Guide-EN-US">🇺🇸 English</a></td>
+<td align="center" width="200"><a href="Punchy!-Resource-Pack-Compatibility-Guide-PT-BR">🇧🇷 Português</a></td>
+<td align="center" width="200"><a href="Punchy!-Resource-Pack-Compatibility-Guide-ES-ES">🇪🇸 Español</a></td>
+<td align="center" width="200"><a href="Punchy!-Resource-Pack-Compatibility-Guide-FR-FR">🇫🇷 Français</a></td>
 </tr>
 <tr>
-<td align="center" width="200"><a href="DE-DE/Punchy!-Resource-Pack-Compatibility-Guide-DE-DE">🇩🇪 Deutsch</a></td>
-<td align="center" width="200"><a href="RU-RU/Punchy!-Resource-Pack-Compatibility-Guide-RU-RU">🇷🇺 Русский</a></td>
-<td align="center" width="200"><a href="ZH-CN/Punchy!-Resource-Pack-Compatibility-Guide-ZH-CN">🇨🇳 简体中文</a></td>
-<td align="center" width="200"><a href="JA-JP/Punchy!-Resource-Pack-Compatibility-Guide-JA-JP">🇯🇵 日本語</a></td>
+<td align="center" width="200"><a href="Punchy!-Resource-Pack-Compatibility-Guide-DE-DE">🇩🇪 Deutsch</a></td>
+<td align="center" width="200"><a href="Punchy!-Resource-Pack-Compatibility-Guide-RU-RU">🇷🇺 Русский</a></td>
+<td align="center" width="200"><a href="Punchy!-Resource-Pack-Compatibility-Guide-ZH-CN">🇨🇳 简体中文</a></td>
+<td align="center" width="200"><a href="Punchy!-Resource-Pack-Compatibility-Guide-JA-JP">🇯🇵 日本語</a></td>
 </tr>
 </table>
