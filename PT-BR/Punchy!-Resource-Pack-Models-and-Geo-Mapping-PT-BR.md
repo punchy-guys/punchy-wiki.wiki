@@ -11,7 +11,7 @@
                 <img height="30px" src="https://psop.uk/wi-r" alt="Next page" title="Next page"></a></td>
 </tr></table>
 <br>
-# Modelos e Mapeamento Geo no Resource Pack
+# Resource Pack Models and Geo Mapping
 
 Esta pagina cobre apenas mapeamento de Geo. Para Model Parts, use o guia de Model Parts.
 

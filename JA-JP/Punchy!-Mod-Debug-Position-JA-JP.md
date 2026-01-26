@@ -11,7 +11,7 @@
                 <img height="30px" src="https://psop.uk/wi-r" alt="Next page" title="Next page"></a></td>
 </tr></table>
 <br>
-# Punchy デバッグ位置と調整ガイド
+# デバッグ位置と調整ガイド
 
 このページでは、デバッグ位置を有効にする方法と、ゲーム内でアイテムと腕を調整する方法を示します。
 

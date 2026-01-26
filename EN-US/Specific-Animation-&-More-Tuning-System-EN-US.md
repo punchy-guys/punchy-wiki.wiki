@@ -11,7 +11,7 @@
                 <img height="30px" src="https://psop.uk/wi-r" alt="Next page" title="Next page"></a></td>
 </tr></table>
 <br>
-# Custom Animation and Tuning System
+# Specific Animation & More Tuning System
 
 This page shows how to add or replace animations in a resource pack and how to call them from `customAnimation` in compat JSON.
 

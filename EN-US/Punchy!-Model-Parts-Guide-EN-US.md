@@ -11,7 +11,7 @@
                 <img height="30px" src="https://psop.uk/wi-r" alt="Next page" title="Next page"></a></td>
 </tr></table>
 <br>
-# Punchy Model Parts Guide
+# Model Parts Guide
 
 Model Parts are normal item JSON models that Punchy renders when you hold an item. You can animate them if the bone names match your animation clips.
 

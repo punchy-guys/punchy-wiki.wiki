@@ -11,7 +11,7 @@
                 <img height="30px" src="https://psop.uk/wi-r" alt="Next page" title="Next page"></a></td>
 </tr></table>
 <br>
-# Punchy 模型部件指南
+# 模型部件指南
 
 模型部件 (Model Parts) 是普通的物品 JSON 模型，Punchy 会在您手持物品时渲染它们。如果骨骼名称与您的动画片段匹配，您可以对它们进行动画处理。
 

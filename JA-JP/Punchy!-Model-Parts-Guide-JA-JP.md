@@ -11,7 +11,7 @@
                 <img height="30px" src="https://psop.uk/wi-r" alt="Next page" title="Next page"></a></td>
 </tr></table>
 <br>
-# Punchy モデルパーツガイド
+# モデルパーツガイド
 
 モデルパーツ (Model Parts) は、アイテムを持っているときに Punchy がレンダリングする通常のアイテム JSON モデルです。ボーン名がアニメーションクリップと一致する場合、それらをアニメーション化できます。
 

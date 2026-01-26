@@ -11,7 +11,7 @@
                 <img height="30px" src="https://psop.uk/wi-r" alt="Next page" title="Next page"></a></td>
 </tr></table>
 <br>
-# Benutzerdefiniertes Animations- und Abstimmungssystem
+# Benutzerdefiniertes Animationssystem
 
 Diese Seite zeigt, wie Sie Animationen in einem Ressourcenpaket hinzufügen oder ersetzen und wie Sie sie über `customAnimation` in der Kompatibilitäts-JSON aufrufen.
 

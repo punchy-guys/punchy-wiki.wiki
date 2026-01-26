@@ -11,7 +11,7 @@
                 <img height="30px" src="https://psop.uk/wi-r" alt="Next page" title="Next page"></a></td>
 </tr></table>
 <br>
-# Punchy Debug-Position und Abstimmungsleitfaden
+# Debug-Position und Abstimmungsleitfaden
 
 Diese Seite zeigt, wie Sie die Debug-Position aktivieren und Gegenstände sowie Arme im Spiel anpassen können.
 

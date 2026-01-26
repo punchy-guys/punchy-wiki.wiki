@@ -11,7 +11,7 @@
                 <img height="30px" src="https://psop.uk/wi-r" alt="Next page" title="Next page"></a></td>
 </tr></table>
 <br>
-# Guide de position de débogage et de réglage Punchy
+# Guide de Position de Débogage
 
 Cette page montre comment activer la position de débogage et comment ajuster les objets et les bras en jeu.
 

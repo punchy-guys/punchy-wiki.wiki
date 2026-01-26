@@ -11,7 +11,7 @@
                 <img height="30px" src="https://psop.uk/wi-r" alt="Next page" title="Next page"></a></td>
 </tr></table>
 <br>
-# Punchy Modellteile-Leitfaden
+# Modellteile-Leitfaden
 
 Modellteile (Model Parts) sind normale Gegenstands-JSON-Modelle, die Punchy rendert, wenn Sie einen Gegenstand halten. Sie können sie animieren, wenn die Knochennamen mit Ihren Animationsclips übereinstimmen.
 

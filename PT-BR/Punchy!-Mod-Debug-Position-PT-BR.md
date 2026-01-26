@@ -12,7 +12,7 @@
 </tr></table>
 <br>
 
-# Tutorial de debug position e tuning
+# Tutorial de Debug Position e Tuning
 
 Esta pagina mostra como ativar o debug position e como ajustar itens e bracos no jogo.
 

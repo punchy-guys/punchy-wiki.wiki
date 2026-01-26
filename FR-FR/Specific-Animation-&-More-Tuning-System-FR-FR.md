@@ -11,7 +11,7 @@
                 <img height="30px" src="https://psop.uk/wi-r" alt="Next page" title="Next page"></a></td>
 </tr></table>
 <br>
-# Système d'Animation Personnalisée et de Réglage
+# Système d'Animation Personnalisée
 
 Cette page montre comment ajouter ou remplacer des animations dans un pack de ressources et comment les appeler depuis `customAnimation` dans le JSON de compatibilité.
 

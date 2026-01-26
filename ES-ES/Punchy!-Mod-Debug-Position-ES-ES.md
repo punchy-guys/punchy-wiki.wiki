@@ -12,7 +12,7 @@
 </tr></table>
 <br>
 
-# Tutorial de posición de depuración y ajuste
+# Tutorial de Posición de Depuración
 
 Esta guía explica cómo activar la "posición de depuración" (debug position) y cómo usar las combinaciones de teclas de ajuste para editar ítems y brazos dentro del juego.
 

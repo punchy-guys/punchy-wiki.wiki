@@ -11,7 +11,7 @@
                 <img height="30px" src="https://psop.uk/wi-r" alt="Next page" title="Next page"></a></td>
 </tr></table>
 <br>
-# Punchy 调试位置和调整指南
+# 调试位置和调整指南
 
 本页面展示了如何启用调试位置以及如何在游戏中调整物品和手臂。
 

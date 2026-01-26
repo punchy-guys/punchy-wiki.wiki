@@ -11,7 +11,7 @@
                 <img height="30px" src="https://psop.uk/wi-r" alt="Next page" title="Next page"></a></td>
 </tr></table>
 <br>
-# Guía de Model Parts de Punchy
+# Guía de Model Parts
 
 Las Model Parts (Partes del Modelo) son modelos JSON de ítems normales que Punchy renderiza cuando sostienes un ítem. Puedes animarlos si los nombres de los huesos coinciden con tus clips de animación.
 

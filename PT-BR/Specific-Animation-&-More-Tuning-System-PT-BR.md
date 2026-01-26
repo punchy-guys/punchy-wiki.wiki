@@ -11,7 +11,7 @@
                 <img height="30px" src="https://psop.uk/wi-r" alt="Next page" title="Next page"></a></td>
 </tr></table>
 <br>
-# Sistema de Animacoes Custom e Ajustes
+# Sistema de Animações Custom e Ajustes
 
 Esta pagina mostra como adicionar ou substituir animacoes via resource pack e como chamar usando `customAnimation` no compat.
 

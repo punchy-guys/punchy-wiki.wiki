@@ -12,7 +12,7 @@
 </tr></table>
 <br>
 
-# Guía de Compatibilidad para Paquetes de Recursos de Punchy!
+# Guía de Compatibilidad para Paquetes de Recursos
 
 Cómo los creadores de paquetes de recursos pueden anular las transformaciones de ítems y brazos solo cuando Punchy está activo.
 

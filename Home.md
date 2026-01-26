@@ -1,6 +1,8 @@
 <a name="idtop"></a>
 
-<p align="center">
+<div align="center">
+
+<p>
   <img src="https://cdn.modrinth.com/data/8aoMKplv/images/81fcb56d7fc54db831facf5febbdd1e021bb7fcc.gif" width="300">
 </p>
 
@@ -8,7 +10,7 @@
 
 This wiki contains documentation for the **Punchy!** mod.
 
-<p align="center">
+<p>
 <img src="https://img.shields.io/badge/Wiki_Status-Active-success">
 <img src="https://img.shields.io/badge/Mod-Punchy!-blue">
 <img src="https://img.shields.io/badge/Documentation-Multi_Language-orange">
@@ -18,7 +20,7 @@ This wiki contains documentation for the **Punchy!** mod.
 
 ### Please select your language
 
-<table align="center">
+<table>
 <tr>
 <td align="center" width="200"><a href="Punchy!-Resource-Pack-Compatibility-Guide-EN-US">🇺🇸 English</a></td>
 <td align="center" width="200"><a href="Punchy!-Resource-Pack-Compatibility-Guide-PT-BR">🇧🇷 Português</a></td>
@@ -32,3 +34,5 @@ This wiki contains documentation for the **Punchy!** mod.
 <td align="center" width="200"><a href="Punchy!-Resource-Pack-Compatibility-Guide-JA-JP">🇯🇵 日本語</a></td>
 </tr>
 </table>
+
+</div>

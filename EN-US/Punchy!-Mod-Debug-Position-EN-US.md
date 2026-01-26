@@ -11,7 +11,7 @@
                 <img height="30px" src="https://psop.uk/wi-r" alt="Next page" title="Next page"></a></td>
 </tr></table>
 <br>
-# Punchy debug position and tuning guide
+# Mod Debug Position
 
 This page shows how to enable debug position and how to adjust items and arms in game.
 

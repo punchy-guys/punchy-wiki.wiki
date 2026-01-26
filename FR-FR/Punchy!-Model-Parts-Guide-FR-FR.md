@@ -11,7 +11,7 @@
                 <img height="30px" src="https://psop.uk/wi-r" alt="Next page" title="Next page"></a></td>
 </tr></table>
 <br>
-# Guide des Parties de Modèle Punchy
+# Guide des Parties de Modèle
 
 Les Parties de Modèle (Model Parts) sont des modèles JSON d'objets normaux que Punchy rend lorsque vous tenez un objet. Vous pouvez les animer si les noms des os correspondent à vos clips d'animation.
 
