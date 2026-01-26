@@ -12,11 +12,13 @@ Please select your language below or use the sidebar for navigation.
 * [Resource Pack Compatibility Guide](Punchy!-Resource-Pack-Compatibility-Guide-EN-US.md)
 * [Debug Position & Tuning Guide](Punchy!-Mod-Debug-Position-EN-US.md)
 * [Animation & Tuning System](Specific-Animation-&-More-Tuning-System-EN-US.md)
+* [Model Parts Guide](Punchy!-Model-Parts-Guide-EN-US.md)
 
 ### [🇧🇷 Português](Punchy!-Resource-Pack-Compatibility-Guide-PT-BR.md)
 * [Guia de Compatibilidade para Resource Packs](Punchy!-Resource-Pack-Compatibility-Guide-PT-BR.md)
 * [Tutorial de Debug Position e Tuning](Punchy!-Mod-Debug-Position-PT-BR.md)
 * [Sistema de Animações Custom e Ajustes](Specific-Animation-&-More-Tuning-System-PT-BR.md)
+* [Guia de Model Parts](Punchy!-Model-Parts-Guide-PT‐BR.md)
 
 ### [🇪🇸 Español](Punchy!-Resource-Pack-Compatibility-Guide-ES-ES.md)
 * [Guía de Compatibilidad para Paquetes de Recursos](Punchy!-Resource-Pack-Compatibility-Guide-ES-ES.md)
