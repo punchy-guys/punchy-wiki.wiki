@@ -15,18 +15,21 @@ O Punchy carrega o base primeiro. Depois carrega todos os arquivos do pack e faz
 Recarregue com `F3 + T` depois de editar.
 
 ## Usando o bbmodel do Punchy
-Este é o fluxo simplificado. Você receberá o bbmodel e o JSON de animação padrão do Punchy.
+Este é o fluxo simplificado para utilizar os recursos de animação do mod.
 
-<a href="https://raw.githubusercontent.com/punchy-mod/punchy-wiki/main/player.animation.json" download>Clique aqui para baixar o player.animation.json</a>
+### 📥 Download dos Arquivos
+[**Clique aqui para baixar o pacote de animações (.zip)**](https://github.com/punchy-mod/punchy-wiki/releases/download/Release/Punchy.Custom.Animation.Files.zip)
 
-<a href="https://raw.githubusercontent.com/punchy-mod/punchy-wiki/main/punchy-player.geo.bbmodel" download>Clique aqui para baixar o punchy-player.geo.bbmodel</a>
+**Arquivos incluídos no pacote:**
+* `player.animation.json`
+* `punchy-player.geo.bbmodel`
 
 ---
 
 ### 🎥 Necessário: Plugin Cameras
 <img width="259" height="115" alt="Cameras Plugin" src="https://github.com/user-attachments/assets/1fd87141-8d22-4b45-bbb3-2f21eb6ad337" />
 
-Certifique-se de ter o **plugin Cameras** instalado antes de abrir o modelo para habilitar a câmera em primeira pessoa. Ele pode ser instalado diretamente pelo Blockbench ou via GitHub:
+Certifique-se de ter o **plugin Cameras** instalado antes de abrir o modelo para habilitar a câmera em primeira pessoa.
 
 [Plugin Cameras no GitHub](https://github.com/JannisX11/blockbench-plugins/tree/master/plugins/cameras.js)
 
@@ -38,7 +41,7 @@ Certifique-se de ter o **plugin Cameras** instalado antes de abrir o modelo para
 3. **Exporte** para `.animation.json`.
 4. **Coloque** o arquivo em `assets/minecraft/punchy/animations/` dentro do seu pack.
 5. **Chame** o nome do clipe em `customAnimation`.
-6. **Recarregue** o jogo com `F3 + T`.
+6. **Recarregue** com `F3 + T`.
 
 Notas
 * Mantenha os mesmos nomes de ossos.
