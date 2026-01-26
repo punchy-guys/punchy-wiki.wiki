@@ -18,14 +18,27 @@ Reload with `F3 + T` after changes.
 This is the simple flow. You will get the bbmodel and the default animation JSON from Punchy.
 
 [Download player.animation.json](https://raw.githubusercontent.com/punchy-mod/punchy-wiki/main/player.animation.json)
+
 [Download punchy-player.geo.bbmodel](https://raw.githubusercontent.com/punchy-mod/punchy-wiki/main/punchy-player.geo.bbmodel)
 
-1. Open the Punchy bbmodel in Blockbench.
-2. Edit or create your animations.
-3. Export to `.animation.json`.
-4. Put it in `assets/minecraft/punchy/animations/` inside your pack.
-5. Call the clip name in `customAnimation`.
-6. Reload with `F3 + T`.
+---
+
+### 🎥 Required: Cameras Plugin
+<img width="259" height="115" alt="Cameras Plugin" src="https://github.com/user-attachments/assets/1fd87141-8d22-4b45-bbb3-2f21eb6ad337" />
+
+Make sure you have the **Cameras plugin** installed before opening the model to get the first-person camera. This can be installed from GitHub or directly from Blockbench itself:
+
+[Cameras Plugin on GitHub](https://github.com/JannisX11/blockbench-plugins/tree/master/plugins/cameras.js)
+
+---
+
+### 🛠️ Workflow Steps
+1. **Open** the Punchy bbmodel in Blockbench.
+2. **Edit or create** your animations.
+3. **Export** to `.animation.json`.
+4. **Place** the file in `assets/minecraft/punchy/animations/` inside your pack.
+5. **Call** the clip name in `customAnimation`.
+6. **Reload** with `F3 + T`.
 
 Notes
 * Keep the same bone names.
