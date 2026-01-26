@@ -4,7 +4,7 @@
                 <a href="Punchy!-Mod-Debug-Position-JA-JP">
                 <img height="30px" src="https://psop.uk/wi-l" alt="Previous page" title="Previous page"></a></td>
         <td align="center"><!-- HOME -->
-                <a href="../Home">
+                <a href="Home">
                 <img height="30px" src="https://psop.uk/wi-h" alt="Home" title="Home"></a></td>
         <td align="center"><!-- NEXT PAGE -->
                 <a href="Punchy!-Model-Parts-Guide-JA-JP">

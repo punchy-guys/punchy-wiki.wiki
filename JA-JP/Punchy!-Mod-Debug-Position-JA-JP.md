@@ -4,7 +4,7 @@
                 <a href="Punchy!-Resource-Pack-Compatibility-Guide-JA-JP">
                 <img height="30px" src="https://psop.uk/wi-l" alt="Previous page" title="Previous page"></a></td>
         <td align="center"><!-- HOME -->
-                <a href="../Home">
+                <a href="Home">
                 <img height="30px" src="https://psop.uk/wi-h" alt="Home" title="Home"></a></td>
         <td align="center"><!-- NEXT PAGE -->
                 <a href="Specific-Animation-&-More-Tuning-System-JA-JP">

@@ -4,14 +4,13 @@
                 <a href="Home">
                 <img height="30px" src="https://psop.uk/wi-l" alt="Previous page" title="Previous page"></a></td>
         <td align="center"><!-- HOME -->
-                <a href="../Home">
+                <a href="Home">
                 <img height="30px" src="https://psop.uk/wi-h" alt="Home" title="Home"></a></td>
         <td align="center"><!-- NEXT PAGE -->
                 <a href="Punchy!-Mod-Debug-Position-ES-ES">
                 <img height="30px" src="https://psop.uk/wi-r" alt="Next page" title="Next page"></a></td>
 </tr></table>
 <br>
-[🇺🇸 English](Punchy!-Resource-Pack-Compatibility-Guide-EN-US.md) | [🇧🇷 Português](Punchy!-Resource-Pack-Compatibility-Guide-PT-BR.md) | [🇪🇸 Español](Punchy!-Resource-Pack-Compatibility-Guide-ES-ES.md)
 
 # Guía de Compatibilidad para Paquetes de Recursos de Punchy!
 

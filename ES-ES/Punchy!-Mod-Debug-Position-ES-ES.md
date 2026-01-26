@@ -4,14 +4,13 @@
                 <a href="Punchy!-Resource-Pack-Compatibility-Guide-ES-ES">
                 <img height="30px" src="https://psop.uk/wi-l" alt="Previous page" title="Previous page"></a></td>
         <td align="center"><!-- HOME -->
-                <a href="../Home">
+                <a href="Home">
                 <img height="30px" src="https://psop.uk/wi-h" alt="Home" title="Home"></a></td>
         <td align="center"><!-- NEXT PAGE -->
                 <a href="Specific-Animation-&-More-Tuning-System-ES-ES">
                 <img height="30px" src="https://psop.uk/wi-r" alt="Next page" title="Next page"></a></td>
 </tr></table>
 <br>
-[🇺🇸 English](Punchy!-Mod-Debug-Position-EN-US.md) | [🇧🇷 Português](Punchy!-Mod-Debug-Position-PT-BR.md) | [🇪🇸 Español](Punchy!-Mod-Debug-Position-ES-ES.md)
 
 # Tutorial de posición de depuración y ajuste
 
