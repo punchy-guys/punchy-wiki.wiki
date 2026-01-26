@@ -1,13 +1,8 @@
-[🇺🇸 English](Punchy!-Resource-Pack-Compatibility-Guide-EN-US.md) | [🇧🇷 Português](Punchy!-Resource-Pack-Compatibility-Guide-PT-BR.md) | [🇪🇸 Español](Punchy!-Resource-Pack-Compatibility-Guide-ES-ES.md)
+# Resource Pack Compatibility Guide
 
-# Punchy! Resource Pack Compatibility Guide
+This guide shows how to ship Punchy tuning inside a resource pack. The pack loads and unloads with Punchy, so you can fix item and arm positions without touching the mod config.
 
-How resource pack creators can override item and arm transforms only when Punchy is active.
-
-Punchy lets you ship tuning data inside a resource pack. It auto loads and unloads with the pack, so you can fix floating items, misaligned arms, and special cases without touching the mod config.
-
-## Where to place compat files
-
+## Where to put compat files
 Inside your resource pack:
 ```
 your-resourcepack/
@@ -18,45 +13,42 @@ your-resourcepack/
         compat/
           <any_name>.json
 ```
+Punchy loads every JSON inside `assets/minecraft/punchy/compat/`.
 
-Punchy loads every JSON file inside `assets/minecraft/punchy/compat/`.
-
-## Load order and layering
-
+## Load order
 Punchy applies tuning in this order:
-1. Base defaults from the mod
+1. Mod defaults
 2. Your local config `config/punchy/punchy_tuning.json`
-3. All compat files from resource packs
+3. Compat files from resource packs
 
-Inside each file, the override order is:
+Inside each file, the order is:
 1. `globalItem` and `globalArm`
-2. item groups
+2. `item` groups
 3. `itemSpecific`
 
 Later layers override earlier ones.
 
-## Quick workflow with the in game tuning tool
-
-You do not need to write JSON by hand.
-1. Enable debug mode with `/punchy debugposition`.
-2. Use the tuning keybinds to move items and arms in real time.
+## Fast workflow with the tuning tool
+1. Run `/punchy debugposition`.
+2. Use the tuning keys to move items and arms.
 3. Press `F6` to save.
 4. Copy from `config/punchy/creator_tuning_helper.json` into your compat file.
 
-Important: `creator_tuning_helper.json` only exports `item` and `itemSpecific`. If you tune `armMesh` or the proxy sections, copy those from `config/punchy/punchy_tuning.json` instead.
+Note
+`creator_tuning_helper.json` only exports `item` and `itemSpecific`.
+If you edit `armMesh`, copy it from `config/punchy/punchy_tuning.json`.
 
 ## JSON structure overview
-
-Top level keys you can use:
-* `customGroups` for aliases
-* `globalItem` and `globalArm`
-* `item` for group tuning
-* `itemSpecific` for per item tuning
-* `armMesh` for the Punchy arm mesh only
+Top level keys:
+* `customGroups`
+* `globalItem`, `globalArm`
+* `item`
+* `emptyHand`
+* `itemSpecific`
+* `armMesh`
 
 ### Custom groups
-
-Use `customGroups` to define aliases you can reference inside `item`.
+Use aliases you can reuse in `item`.
 ```json
 {
   "customGroups": [
@@ -72,7 +64,6 @@ Use `customGroups` to define aliases you can reference inside `item`.
 ```
 
 ### Global tuning
-
 ```json
 {
   "globalItem": {
@@ -87,8 +78,7 @@ Use `customGroups` to define aliases you can reference inside `item`.
 ```
 
 ### Group tuning
-
-Applies to all items of a `ToolKind` or a custom group name.
+Applies to a ToolKind or a custom group name.
 ```json
 {
   "item": {
@@ -117,8 +107,7 @@ Applies to all items of a `ToolKind` or a custom group name.
 ```
 
 ### Item specific tuning
-
-Applies to a single item id.
+Applies to one item id.
 ```json
 {
   "itemSpecific": {
@@ -136,9 +125,24 @@ Applies to a single item id.
 }
 ```
 
-### Arm mesh tuning
+### Empty hands
+Used when a hand is empty.
+```json
+{
+  "emptyHand": {
+    "armTransforms": {
+      "right": { "rotZ": 3.0 },
+      "left": { "rotZ": -3.0 }
+    },
+    "customAnimation": [
+      { "type": "attack", "var_1": "punch_air_1", "var_2": "punch_air_2" }
+    ]
+  }
+}
+```
 
-This moves only the Punchy arm mesh and does not move the item.
+### Arm mesh
+Moves only the Punchy arm mesh. It does not move the item.
 ```json
 {
   "armMesh": {
@@ -150,55 +154,64 @@ This moves only the Punchy arm mesh and does not move the item.
 }
 ```
 
-## Pose fields reference
+## Pose fields
+`transforms` and `armTransforms` use these fields.
 
-`transforms`, `armTransforms`, and the proxy blocks use this shape.
-
-Item transforms:
+Item transforms
 * `scale`, `offX`, `offY`, `offZ`
 * `rotX`, `rotY`, `rotZ`
 * `pivotX`, `pivotY`, `pivotZ`
-* `physics` can be used per side
+* `physics` can be set per side
 
-Arm transforms:
+Arm transforms
 * `scale`, `offX`, `offY`, `offZ`
 * `rotX`, `rotY`, `rotZ`
 * `pivot` is ignored for arms
 
-Proxy transforms:
-* `scale`, `offX`, `offY`, `offZ`
-* `rotX`, `rotY`, `rotZ`
-
 ## Physics options
+You can set physics on a group or a specific item.
+The value can be:
+* A string like `FULL_PENDULUM`
+* An object with `name` and tuning fields
+* A list of objects. Punchy uses the first valid one
 
-You can set physics on a group or specific entry. The value can be:
-* a string like `FULL_PENDULUM`
-* an object with `name` and tuning fields
-* a list of objects, Punchy uses the first valid one
-
-Physics fields:
+Physics fields
 * `name` one of `NONE`, `FULL_PENDULUM`, `FORWARD_PENDULUM`
-* `limitDeg`, `force`, `speed`, `cameraSens`, `gravity`, `motionSens`, `invert`
+* `limitDeg`, `limitDegUp`, `limitDegDown`, `force`, `speed`, `cameraSens`, `gravity`, `motionSens`, `invert`, `handSpace`, `enableCreaturePhysics`
+
+Notes
+* `limitDegUp` and `limitDegDown` let you clamp pitch for up and down.
+* `handSpace: true` applies pendulum before item rotations.
+* `enableCreaturePhysics: false` disables motion inside creature buckets.
 
 ## ToolKind lists
+Block rules
+* Full cube blocks always use `FULL_BLOCK`.
+* Other blocks may use `BUILDING_BLOCKS`, `COLORED_BLOCKS`, `NATURAL_BLOCKS`, or `FUNCTIONAL_BLOCKS` if the vanilla tag matches.
+* If nothing matches, Punchy uses `BLOCK`.
 
-Item kinds for `item` and `itemSpecific.kind`:
-`AXE`, `PICKAXE`, `HOE`, `SWORD`, `SHOVEL`, `SHIELD`, `BLOCK`, `CHEST`, `TORCH`, `LANTERN`,
-`FLOWER_PENDULUM`, `CREATURE_BUCKET`, `MINECART`, `BOAT`, `BUTTON_PLATE`, `TRAPDOOR`,
-`CARPET`, `BED`, `BOW`, `ARROW`, `CROSSBOW`, `SPYGLASS`, `FLINT`, `FOOD`, `SHUBBA_DUCK`,
-`MACE`, `SPEAR`, `TRIDENT`, `FISHING_ROD`, `REDSTONE`, `INGREDIENT`
+Item kinds for `item` and `itemSpecific.kind`
+```
+AXE, PICKAXE, HOE, SWORD, SHOVEL, SHIELD, BLOCK, FULL_BLOCK, BUILDING_BLOCKS,
+COLORED_BLOCKS, NATURAL_BLOCKS, FUNCTIONAL_BLOCKS, CHEST, TORCH, LANTERN,
+FLOWER_PENDULUM, CREATURE_BUCKET, MINECART, BOAT, BUTTON_PLATE, TRAPDOOR,
+BUCKET, CARPET, BED, BOW, ARROW, CROSSBOW, SPYGLASS, FLINT, FOOD, SHUBBA_DUCK,
+MACE, SPEAR, TRIDENT, FISHING_ROD, REDSTONE, INGREDIENT
+```
 
-Arm kinds for `armKind`:
-`AXE`, `PICKAXE`, `HOE`, `SWORD`, `SHOVEL`, `SHIELD`, `BLOCK`, `BLOCK_DOUBLE`, `FOOD`, `BOW`,
-`BOW_DOUBLE`, `CROSSBOW`, `CROSSBOW_DOUBLE`, `SHUBBA_DUCK`, `MACE`, `SPEAR`, `TRIDENT`,
-`TORCH`, `LANTERN`, `BOAT`, `BUTTON_PLATE`, `TRAPDOOR`, `CARPET`, `BED`, `ARROW`, `SPYGLASS`,
-`FLINT`, `FISHING_ROD`, `REDSTONE`, `INGREDIENT`, `MINECART`, `CREATURE_BUCKET`,
-`FLOWER_PENDULUM`
+Arm kinds for `armKind`
+```
+AXE, PICKAXE, HOE, SWORD, SHOVEL, SHIELD, BLOCK, FULL_BLOCK, BUILDING_BLOCKS,
+COLORED_BLOCKS, NATURAL_BLOCKS, FUNCTIONAL_BLOCKS, BLOCK_DOUBLE, FOOD, BOW,
+BOW_DOUBLE, CROSSBOW, CROSSBOW_DOUBLE, SHUBBA_DUCK, MACE, SPEAR, TRIDENT,
+TORCH, LANTERN, BOAT, BUTTON_PLATE, TRAPDOOR, CARPET, BED, ARROW, SPYGLASS,
+FLINT, FISHING_ROD, REDSTONE, INGREDIENT, MINECART, CREATURE_BUCKET,
+BUCKET, FLOWER_PENDULUM
+```
 
 ## Common notes
-
-* `armKind` lets a specific item use a different arm logic than its item kind.
+* `armKind` lets one item use a different arm logic than its item kind.
 * `armTransforms` moves the arm and the item follows it.
-* Use `F3 + T` to reload resource packs after editing JSON files.
-* Custom animations are configured inside `customAnimation` and described in the animation guide.
-* `customGroups` can be defined in any compat file and used in another one.
+* Use `F3 + T` to reload resource packs after editing JSON.
+* Custom animations are set in `customAnimation` and described in the animation guide.
+* `customGroups` can be defined in any compat file and used in another.
