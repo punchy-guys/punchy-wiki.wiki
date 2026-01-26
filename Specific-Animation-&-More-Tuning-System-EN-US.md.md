@@ -1,41 +1,62 @@
 # Custom Animation and Tuning System
 
-This page explains how to add or override animations with a resource pack and how to target them from `customAnimation` entries in compat JSON.
+This page shows how to add or replace animations in a resource pack and how to call them from `customAnimation` in compat JSON.
 
-## Animation file locations
-Punchy loads animations from these folders.
+## Animation files
+Punchy loads these files.
 
-First person animations:
-* Mod base file `assets/punchy/animations/player.animation.json`
-* Resource pack overrides and additions `assets/minecraft/punchy/animations/*.animation.json`
+First person animations
+* Base file `assets/punchy/animations/player.animation.json`
+* Pack files `assets/minecraft/punchy/animations/*.animation.json`
 
-### Merge rules
-Punchy always loads the base files first. After that it loads every other animation JSON file it can find and merges by clip name. If a later file defines a clip with the same name, that clip replaces the previous one. This means you can ship small files that only contain the clips you want to override.
+Merge rules
+Punchy loads the base file first. Then it loads all pack files and merges by clip name. If a later file has the same clip name, it replaces the old one.
 
-Reload with `F3 + T` after edits.
+Reload with `F3 + T` after changes.
 
-## CustomAnimation entries
-You can define `customAnimation` inside `item` or `itemSpecific`. The system is case insensitive and ignores spaces, hyphens, and underscores in the `type` field.
+## Using the Punchy bbmodel
+This is the simple flow. You will get the bbmodel and the default animation JSON from Punchy.
 
-Supported types and behavior:
-* `attack` uses a combo list in order `var_1`, `var_2`, `var_3`
-* `mining` uses a single clip from `name` or `var_1`
-* `useItem` uses a single clip from `name` or `var_1`
-* `hand_in` uses a single clip when switching to the item
-* `hand_out` uses a single clip when switching away
-* `falling_on_ground` loops while falling toward ground
-* `falling_on_water` loops while falling toward water, falls back to `falling_on_ground` if missing
-* `inspect` plays on the inspect keybind
+Downloads
+```
+https://github.com/punchy-mod/punchy-wiki/blob/main/player.animation.json
+https://github.com/punchy-mod/punchy-wiki/blob/main/punchy-player.geo.bbmodel
+```
+
+1. Open the Punchy bbmodel in Blockbench.
+2. Edit or create your animations.
+3. Export to `.animation.json`.
+4. Put it in `assets/minecraft/punchy/animations/` inside your pack.
+5. Call the clip name in `customAnimation`.
+6. Reload with `F3 + T`.
+
+Notes
+* Keep the same bone names.
+* If a clip name already exists, your file replaces it.
+
+## customAnimation entries
+You can use `customAnimation` inside `item`, `itemSpecific`, or `emptyHand`.
+The `type` field is case insensitive and ignores spaces, hyphens, and underscores.
+
+Supported types
+* `attack` uses combo order `var_1`, `var_2`, `var_3`
+  * Optional `critical_hit` for critical hits
+* `mining` uses `name` or `var_1`
+* `useItem` uses `name` or `var_1`
+* `hand_in` and `hand_out` play on item swap
+* `falling_on_ground` loops while falling to ground
+* `falling_on_water` loops while falling to water, falls back to ground
+* `inspect` plays on the inspect key
 * `triggerable` plays on a custom key
-* `idle` is used only for animated item models
+* `idle` is for animated item models
 
-Example with multiple types:
+Example
 ```json
 {
   "itemSpecific": {
     "minecraft:lantern": {
       "customAnimation": [
-        { "type": "attack", "var_1": "lantern_attack_1", "var_2": "lantern_attack_2" },
+        { "type": "attack", "var_1": "lantern_attack_1", "var_2": "lantern_attack_2", "critical_hit": "lantern_attack_crit" },
         { "type": "mining", "name": "lantern_mining" },
         { "type": "useItem", "name": "lantern_use" },
         { "type": "hand_in", "name": "lantern_hand_in" },
@@ -50,38 +71,30 @@ Example with multiple types:
 }
 ```
 
-Important details:
-* `useItem` is the only valid use type. The older `use` name is ignored.
-* If the clip name does not exist, Punchy falls back to its default logic.
-* Only the first entry for a type is used, except `triggerable` which selects by key.
+Important notes
+* `useItem` is the only valid use type. `use` is ignored.
+* `loop_speed_max` and `loop_speed_ramp` work only on looping clips.
+* If the clip does not exist, Punchy uses its default logic.
+* Only the first entry of each type is used, except `triggerable` which matches by key.
 
-## Dual handed per hand (suffixes) or no hand split
-This rule applies to any type (attack, mining, useItem, hand_in/out, falling_*, inspect, triggerable, etc).
-
-How it works:
-* If `name_left` or `name_right` exists, Punchy ignores `name` and picks the animation by the triggering hand.
-* If no suffix exists, Punchy uses `name` as-is.
-* If the chosen clip has the `dual_handed` effect, it plays with both hands regardless of which hand triggered it.
-
-Examples:
-* `mining_use_foward_left`/`mining_use_foward_right` override `mining_use_foward`.
-* Only `use_crossbow` + `dual_handed` = same animation for any hand.
+## Left and right suffixes
+If you add `_left` or `_right`, Punchy uses the hand that triggered the action.
+If you do not add suffixes, it uses `name` as is.
+If the chosen clip has `dual_handed`, it plays with both hands.
 
 ## Triggerable keys
-`triggerable` supports a `key` field. The resolver accepts many formats and normalizes input by removing spaces, hyphens, and underscores.
-
-Examples that work:
+Examples of valid keys
 * `G`, `H`, `1`, `0`
 * `F1` to `F25`
 * `INSERT`, `HOME`, `PAGEUP`, `PAGEDOWN`, `END`
 * `NUMPAD5`, `KP5`, `KEY.KEYPAD.5`
 
-If multiple triggerable entries exist, Punchy selects the first entry with a matching key. If no key is defined, the first entry is used.
+If multiple triggerable entries exist, Punchy uses the first that matches the key.
 
 ## Hold on last frame
-Animations can mark the `loop` field as `hold_on_last_frame` to freeze at the final pose. This is useful for hold actions like shielding or sustained use.
+You can set `loop` to `hold_on_last_frame` to freeze on the last pose.
 
-Example:
+Example
 ```json
 {
   "animations": {
@@ -93,19 +106,20 @@ Example:
 }
 ```
 
-## Effects and timeline triggers
-Punchy reads effects from `effects`, `effect`, `events`, `event`, and also from `timeline` entries. You can place a single string, an array, or an object. Multiple effects can be separated by semicolons in one string.
+## Effects and timeline
+Punchy reads effects from `effects`, `effect`, `events`, `event`, and `timeline`.
+You can use a string, an array, or an object. Use semicolons to separate multiple effects in one string.
 
-Useful built in effect names:
-* `dual_handed` allows both hands to animate
-* `disable_tuning` disables item tuning during the clip
-* `disable_arm_tuning` disables arm tuning during the clip
-* `start_mesh_animation`, `loadstart`, `load_start` allow use animation suppression logic
-* `left_switch_item_<id>` and `right_switch_item_<id>` swap the rendered item during the clip
-* `hide_left_switch_item` and `hide_right_switch_item` hide an arm item
-* `hide_item` hides the off hand during dual handed clips
+Common effects
+* `dual_handed`
+* `disable_tuning`
+* `disable_arm_tuning`
+* `start_mesh_animation`, `loadstart`, `load_start`
+* `left_switch_item_<id>` and `right_switch_item_<id>`
+* `hide_left_switch_item` and `hide_right_switch_item`
+* `hide_item`
 
-Timeline example:
+Timeline example
 ```json
 {
   "animations": {
@@ -120,9 +134,9 @@ Timeline example:
 ```
 
 ## Sound effects
-You can play sounds from animation JSON with `sound_effects`.
+You can add `sound_effects` in the animation JSON.
 
-Example:
+Example
 ```json
 {
   "animations": {
@@ -136,6 +150,6 @@ Example:
 }
 ```
 
-Sound rules:
-* Punchy looks for `assets/punchy/sounds/animationssounds/<name>.ogg`.
-* If you add new sound names, include `assets/punchy/sounds.json` in your pack so Minecraft knows the sound event.
+Sound rules
+* Punchy reads `assets/punchy/sounds/animationssounds/<name>.ogg`.
+* If you add new sound names, include `assets/punchy/sounds.json`.
