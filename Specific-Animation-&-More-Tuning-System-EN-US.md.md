@@ -15,18 +15,21 @@ Punchy loads the base file first. Then it loads all pack files and merges by cli
 Reload with `F3 + T` after changes.
 
 ## Using the Punchy bbmodel
-This is the simple flow. You will get the bbmodel and the default animation JSON from Punchy.
+This is the simplified workflow for utilizing the mod's animation resources.
 
-[Download player.animation.json](https://raw.githubusercontent.com/punchy-mod/punchy-wiki/main/player.animation.json)
+### 📥 Download Files
+[**Click here to download the Animation Package (.zip)**](https://github.com/punchy-mod/punchy-wiki/releases/download/Release/Punchy.Custom.Animation.Files.zip)
 
-[Download punchy-player.geo.bbmodel](https://raw.githubusercontent.com/punchy-mod/punchy-wiki/main/punchy-player.geo.bbmodel)
+**Files included in the package:**
+* `player.animation.json`
+* `punchy-player.geo.bbmodel`
 
 ---
 
 ### 🎥 Required: Cameras Plugin
 <img width="259" height="115" alt="Cameras Plugin" src="https://github.com/user-attachments/assets/1fd87141-8d22-4b45-bbb3-2f21eb6ad337" />
 
-Make sure you have the **Cameras plugin** installed before opening the model to get the first-person camera. This can be installed from GitHub or directly from Blockbench itself:
+Ensure you have the **Cameras plugin** installed before opening the model to enable the first-person camera.
 
 [Cameras Plugin on GitHub](https://github.com/JannisX11/blockbench-plugins/tree/master/plugins/cameras.js)
 
