@@ -17,11 +17,8 @@ Reload with `F3 + T` after changes.
 ## Using the Punchy bbmodel
 This is the simple flow. You will get the bbmodel and the default animation JSON from Punchy.
 
-Downloads
-```
 [Download player.animation.json](https://raw.githubusercontent.com/punchy-mod/punchy-wiki/main/player.animation.json)
 [Download punchy-player.geo.bbmodel](https://raw.githubusercontent.com/punchy-mod/punchy-wiki/main/punchy-player.geo.bbmodel)
-```
 
 1. Open the Punchy bbmodel in Blockbench.
 2. Edit or create your animations.
