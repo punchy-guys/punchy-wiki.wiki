@@ -27,15 +27,25 @@ Punchy carga el archivo base primero. Luego carga todos los archivos del paquete
 
 Recarga con `F3 + T` después de los cambios.
 
-## Usando el modelo bbmodel de Punchy
+## Uso del bbmodel de Punchy
 Este es el flujo de trabajo simplificado para utilizar los recursos de animación del mod.
 
+![Desktop2026-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/924318dd-9df9-4045-83fd-8c8ca31679f0)
+
+Notas del bbmodel
+* `right_arm` y `left_arm` son los huesos principales que controlan los brazos del jugador en el juego y ejecutan las animaciones.
+* Dentro de ellos, `itemgrip_right` e `itemgrip_left` se utilizan para acoplar objetos y animarlos.
+* Estos huesos envían datos de posición, rotación y escala a las mallas de los brazos y de los objetos.
+* Los cubos 3D en el bbmodel son solo guías visuales y no se utilizan en el juego.
+
 ### 📥 Descargar Archivos
-[**Haz clic aquí para descargar el Paquete de Animación (.zip)**](https://github.com/punchy-mod/punchy-wiki/releases/download/Release/Punchy.Custom.Animation.Files.zip)
+[**Haz clic aquí para descargar el paquete de animación (.zip)**](https://github.com/punchy-mod/punchy-wiki/releases/download/Release/Punchy.Custom.Animation.Files.zip)
 
 **Archivos incluidos en el paquete:**
 * `player.animation.json`
 * `punchy-player.geo.bbmodel`
+
+> ⚠️⚠️ **El uso del espacio Global registra la animación en coordenadas mundiales. En el juego, Punchy aplica transformaciones de huesos en el espacio local y también aplica las transformaciones de los padres (brazo, cámara, etc.). Eso significa que una animación Global recibe sus transformaciones dos veces: una de los valores globales registrados y otra de la jerarquía de los padres. El resultado son desfases y rotaciones que se ven deformados o "rotos" en el juego. Para las animaciones de Punchy, debes animar en espacio Local, de modo que las claves se almacenen en relación con el hueso padre, que es exactamente como el juego las evalúa.** ⚠️⚠️
 
 ---
 
