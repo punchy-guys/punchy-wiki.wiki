@@ -30,6 +30,15 @@ Reload with `F3 + T` after changes.
 ## Using the Punchy bbmodel
 This is the simplified workflow for utilizing the mod's animation resources.
 
+![Desktop2026-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/924318dd-9df9-4045-83fd-8c8ca31679f0)
+
+bbmodel notes
+* `right_arm` and `left_arm` are the main bones that control the player arms in-game and run the animations.
+* Inside them, `itemgrip_right` and `itemgrip_left` are used to attach items and animate them.
+* These bones send position, rotation, and scale data to the arm and item meshes.
+* The 3D cubes in the bbmodel are only visual guides and are not used in-game.
+
+
 ### 📥 Download Files
 [**Click here to download the Animation Package (.zip)**](https://github.com/punchy-mod/punchy-wiki/releases/download/Release/Punchy.Custom.Animation.Files.zip)
 
