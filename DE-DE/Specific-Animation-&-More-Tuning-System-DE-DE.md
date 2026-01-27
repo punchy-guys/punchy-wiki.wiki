@@ -27,15 +27,25 @@ Punchy lädt zuerst die Basisdatei. Dann lädt es alle Paketdateien und führt s
 
 Laden Sie nach Änderungen mit `F3 + T` neu.
 
-## Verwendung des Punchy bbmodel
-Dies ist der vereinfachte Workflow zur Nutzung der Animationsressourcen des Mods.
+## Verwendung des Punchy-bbmodels
+Dies ist der vereinfachte Workflow zur Nutzung der Animationsressourcen der Mod.
+
+![Desktop2026-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/924318dd-9df9-4045-83fd-8c8ca31679f0)
+
+Hinweise zum bbmodel
+* `right_arm` und `left_arm` sind die Hauptknochen, die die Arme des Spielers im Spiel steuern und die Animationen ausführen.
+* Innerhalb dieser werden `itemgrip_right` und `itemgrip_left` verwendet, um Gegenstände zu befestigen und zu animieren.
+* Diese Knochen senden Positions-, Rotations- und Skalierungsdaten an die Arm- und Gegenstands-Meshes.
+* Die 3D-Würfel im bbmodel dienen nur als visuelle Orientierungshilfe und werden im Spiel nicht verwendet.
 
 ### 📥 Dateien herunterladen
-[**Klicken Sie hier, um das Animationspaket (.zip) herunterzuladen**](https://github.com/punchy-mod/punchy-wiki/releases/download/Release/Punchy.Custom.Animation.Files.zip)
+[**Klicke hier, um das Animationspaket herunterzuladen (.zip)**](https://github.com/punchy-mod/punchy-wiki/releases/download/Release/Punchy.Custom.Animation.Files.zip)
 
 **Im Paket enthaltene Dateien:**
 * `player.animation.json`
 * `punchy-player.geo.bbmodel`
+
+> ⚠️⚠️ **Die Verwendung des Global-Space zeichnet die Animation in Weltkoordinaten auf. Im Spiel wendet Punchy Knochentransformationen im Local-Space an und übernimmt zudem die Transformationen der Eltern-Objekte (Arm, Kamera usw.). Das bedeutet, dass bei einer Global-Animation die Transformationen doppelt angewendet werden: einmal durch die aufgezeichneten globalen Werte und ein zweites Mal durch die Eltern-Hierarchie. Das führt zu Offsets und Rotationen, die im Spiel verzerrt oder „kaputt“ aussehen. Für Punchy-Animationen müssen Sie im Local-Space animieren, damit die Keys relativ zum Eltern-Knochen gespeichert werden – genau so, wie das Spiel sie verarbeitet.** ⚠️⚠️
 
 ---
 
