@@ -48,6 +48,8 @@ bbmodel notes
 * `player.animation.json`
 * `punchy-player.geo.bbmodel`
 
+⚠️⚠️ _**Using Global space records the animation in world coordinates. In-game, Punchy applies bone transforms in local space and also applies the parent transforms (arm, camera, etc). That means a Global animation gets its transforms applied twice: once from the recorded global values and again from the parent hierarchy. The result is offsets and rotations that look warped or “broken” in game. For Punchy animations you must animate in Local space, so the keys are stored relative to the parent bone, which is exactly how the game evaluates them.**_ ⚠️⚠️
+
 ---
 
 ### 🎥 Required: Cameras Plugin
