@@ -27,15 +27,25 @@ Punchy は最初にベースファイルをロードします。次に、すべ�
 
 変更後は `F3 + T` でリロードしてください。
 
-## Punchy bbmodel の使用
-これは、Mod のアニメーションリソースを利用するための簡略化されたワークフローです。
+## Punchy bbmodel の使用方法
+これは、Modのアニメーションリソースを利用するための簡略化されたワークフローです。
+
+![Desktop2026-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/924318dd-9df9-4045-83fd-8c8ca31679f0)
+
+bbmodel に関する注意点
+* `right_arm` と `left_arm` は、ゲーム内のプレイヤーの腕を制御し、アニメーションを実行する主要なボーンです。
+* その中にある `itemgrip_right` と `itemgrip_left` は、アイテムを装着してアニメーションさせるために使用されます。
+* これらのボーンは、腕とアイテムのメッシュに位置、回転、スケールのデータを送信します。
+* bbmodel 内の3Dキューブは視覚的なガイドに過ぎず、ゲーム内では使用されません。
 
 ### 📥 ファイルのダウンロード
-[**ここをクリックしてアニメーションパッケージ (.zip) をダウンロード**](https://github.com/punchy-mod/punchy-wiki/releases/download/Release/Punchy.Custom.Animation.Files.zip)
+[**ここをクリックしてアニメーションパッケージ（.zip）をダウンロード**](https://github.com/punchy-mod/punchy-wiki/releases/download/Release/Punchy.Custom.Animation.Files.zip)
 
 **パッケージに含まれるファイル:**
 * `player.animation.json`
 * `punchy-player.geo.bbmodel`
+
+> ⚠️⚠️ **グローバル空間（Global space）を使用すると、アニメーションはワールド座標で記録されます。ゲーム内では、Punchyはローカル空間でボーンのトランスフォームを適用し、さらに親のトランスフォーム（腕、カメラなど）も適用します。つまり、グローバルアニメーションは、記録されたグローバル値から一度、そして親の階層からもう一度、計二回トランスフォームが適用されることになります。その結果、ゲーム内では位置のずれや回転の歪みが生じ、「壊れた」ように見えてしまいます。Punchyのアニメーションでは、必ずローカル空間（Local space）でアニメーションを作成してください。そうすることで、キーは親ボーンを基準に保存され、ゲーム内で正しく評価されるようになります。** ⚠️⚠️
 
 ---
 
