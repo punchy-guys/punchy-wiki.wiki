@@ -45,6 +45,9 @@ Notas do bbmodel
 * `player.animation.json`
 * `punchy-player.geo.bbmodel`
 
+⚠️⚠️ **Usar o espaço Global grava a animação em coordenadas do mundo. No jogo, o Punchy aplica as transformações dos ossos no espaço Local e também aplica as transformações do pai (braço, câmera, etc.). Isso significa que uma animação em Global tem suas transformações aplicadas duas vezes: uma a partir dos valores globais gravados e outra a partir da hierarquia de pais. O resultado são deslocamentos e rotações que ficam distorcidos ou “quebrados” no jogo. Para animações do Punchy, você deve animar em espaço Local, assim as chaves ficam armazenadas de forma relativa ao osso pai, que é exatamente como o jogo as avalia.** ⚠️⚠️
+
+
 ---
 
 ### 🎥 Necessário: Plugin Cameras
