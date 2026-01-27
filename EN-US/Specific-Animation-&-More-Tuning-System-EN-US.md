@@ -15,7 +15,7 @@
 
 This page shows how to add or replace animations in a resource pack and how to call them from `customAnimation` in compat JSON.
 
-##This Guide Assumes you have average Block Bench Knowledge
+### ## This Guide Assumes you have average Block Bench Knowledge
 
 ## Animation files
 Punchy loads these files.
