@@ -27,15 +27,25 @@ Punchy charge le fichier de base en premier. Ensuite, il charge tous les fichier
 
 Rechargez avec `F3 + T` après les changements.
 
-## Utiliser le modèle bbmodel Punchy
+## Utilisation du bbmodel de Punchy
 Voici le flux de travail simplifié pour utiliser les ressources d'animation du mod.
 
+![Desktop2026-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/924318dd-9df9-4045-83fd-8c8ca31679f0)
+
+Notes sur le bbmodel
+* `right_arm` et `left_arm` sont les os principaux qui contrôlent les bras du joueur en jeu et exécutent les animations.
+* À l'intérieur de ceux-ci, `itemgrip_right` et `itemgrip_left` sont utilisés pour attacher des objets et les animer.
+* Ces os envoient des données de position, de rotation et d'échelle aux maillages des bras et des objets.
+* Les cubes 3D dans le bbmodel ne sont que des guides visuels et ne sont pas utilisés en jeu.
+
 ### 📥 Télécharger les fichiers
-[**Cliquez ici pour télécharger le Pack d'Animation (.zip)**](https://github.com/punchy-mod/punchy-wiki/releases/download/Release/Punchy.Custom.Animation.Files.zip)
+[**Cliquez ici pour télécharger le pack d'animation (.zip)**](https://github.com/punchy-mod/punchy-wiki/releases/download/Release/Punchy.Custom.Animation.Files.zip)
 
 **Fichiers inclus dans le pack :**
 * `player.animation.json`
 * `punchy-player.geo.bbmodel`
+
+> ⚠️⚠️ **L'utilisation de l'espace Global enregistre l'animation dans les coordonnées du monde. En jeu, Punchy applique des transformations d'os dans l'espace local et applique également les transformations parentes (bras, caméra, etc.). Cela signifie qu'une animation globale voit ses transformations appliquées deux fois : une fois à partir des valeurs globales enregistrées et une autre fois à partir de la hiérarchie parente. Le résultat est des décalages et des rotations qui semblent déformés ou « cassés » en jeu. Pour les animations Punchy, vous devez animer dans l'espace Local, afin que les clés soient stockées par rapport à l'os parent, ce qui correspond exactement à la façon dont le jeu les évalue.** ⚠️⚠️
 
 ---
 
