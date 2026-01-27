@@ -28,14 +28,24 @@ Punchy 首先加载基础文件。然后加载所有包文件并按片段名称�
 更改后使用 `F3 + T` 重新加载。
 
 ## 使用 Punchy bbmodel
-这是利用模组动画资源的简化工作流。
+这是使用该模组动画资源的简化工作流程。
+
+![Desktop2026-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/924318dd-9df9-4045-83fd-8c8ca31679f0)
+
+bbmodel 注意事项
+* `right_arm` 和 `left_arm` 是控制游戏中玩家手臂并运行动画的主要骨骼。
+* 在它们内部，`itemgrip_right` 和 `itemgrip_left` 用于附着物品并制作动画。
+* 这些骨骼将位置、旋转和缩放数据发送到手臂和物品网格。
+* bbmodel 中的 3D 立方体仅作为视觉参考，在游戏中并未使用。
 
 ### 📥 下载文件
 [**点击此处下载动画包 (.zip)**](https://github.com/punchy-mod/punchy-wiki/releases/download/Release/Punchy.Custom.Animation.Files.zip)
 
-**包中包含的文件：**
+**包内包含的文件：**
 * `player.animation.json`
 * `punchy-player.geo.bbmodel`
+
+> ⚠️⚠️ **使用全局空间（Global space）会以世界坐标记录动画。在游戏中，Punchy 在局部空间（Local space）中应用骨骼变换，同时也应用父级变换（手臂、相机等）。这意味着全局动画的变换会被应用两次：一次来自记录的全局值，另一次来自父级层级。这会导致在游戏中出现位置偏移和旋转扭曲。对于 Punchy 动画，您必须在局部空间（Local space）中进行动画制作，以便关键帧相对于父骨骼存储，这正是游戏评估它们的方式。** ⚠️⚠️
 
 ---
 
