@@ -17,6 +17,11 @@
 &emsp; <a href="Specific-Animation-&-More-Tuning-System-EN-US">Specific Animation & More Tuning System</a><br>
 &emsp; <a href="Punchy!-Model-Parts-Guide-EN-US">Model Parts Guide</a><br>
 &emsp; <a href="Punchy!-Resource-Pack-Models-and-Geo-Mapping-EN-US">Resource Pack Models and Geo Mapping</a><br>
+
+<!-- NOVOS LINKS -->
+&emsp; <a href="Bucket-Creatures-Physics-Wiki-(Model-Parts)-[EN‐US]">Bucket Creatures Physics (Model Parts)</a><br>
+&emsp; <a href="Model-Parts-(Bedrock-Items)-System-‐-API-[EN‐US]">Model Parts (Bedrock Items) System - API</a><br>
+&emsp; <a href="Model-Parts-Particle-System-[EN‐US]">Model Parts Particle System</a><br>
 </details>
 
 <details>
@@ -27,6 +32,11 @@
 &emsp; <a href="Specific-Animation-&-More-Tuning-System-PT-BR">Sistema de Animações Custom e Ajustes</a><br>
 &emsp; <a href="Punchy!-Model-Parts-Guide-PT-BR">Guia de Model Parts</a><br>
 &emsp; <a href="Punchy!-Resource-Pack-Models-and-Geo-Mapping-PT-BR">Resource Pack Models and Geo Mapping</a><br>
+
+<!-- NOVOS LINKS -->
+&emsp; <a href="Bucket-Creatures-Physics-Wiki-(Model-Parts)-[PT‐BR]">Física de Criaturas em Baldes (Model Parts)</a><br>
+&emsp; <a href="Sistema-de-Model-Parts-(Bedrock-Items)-‐-API-[PT‐BR]">Sistema de Model Parts (Bedrock Items) - API</a><br>
+&emsp; <a href="Sistema-de-Particulas-dos-Model-Parts-[PT‐BR]">Sistema de Partículas dos Model Parts</a><br>
 </details>
 
 <details>
