@@ -1,3 +1,16 @@
+<a name="idtop"></a>
+
+<div align="center">
+<table>
+<tr>
+<td align="center"><a href="Home">🏠</a></td>
+<td align="center"><a href="#idtop">⬆️</a></td>
+<td align="center"><a href="Punchy!-Resource-Pack-Models-and-Geo-Mapping-PT-BR">⬅️</a></td>
+<td align="center"><a href="Model-Parts-Bedrock-Items-System-API-PT-BR">➡️</a></td>
+</tr>
+</table>
+</div>
+
 # Bucket Creatures Physics Wiki (Model Parts)
 
 Este guia explica como fazer a física funcionar corretamente para criaturas em balde no pipeline atual do Punchy.

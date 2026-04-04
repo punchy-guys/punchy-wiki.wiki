@@ -1,68 +1,69 @@
 <a name="idtop"></a>
-<table align="center"><tr><!-- NAVIGATION BAR -->
-        <td align="center"><!-- PREVIOUS PAGE -->
-                <a href="Home">
-                <img height="30px" src="https://psop.uk/wi-l" alt="Previous page" title="Previous page"></a></td>
-        <td align="center"><!-- HOME -->
-                <a href="Home">
-                <img height="30px" src="https://psop.uk/wi-h" alt="Home" title="Home"></a></td>
-        <td align="center"><!-- NEXT PAGE -->
-                <a href="Punchy!-Mod-Debug-Position-DE-DE">
-                <img height="30px" src="https://psop.uk/wi-r" alt="Next page" title="Next page"></a></td>
-</tr></table>
-<br>
-# Ressourcenpaket-Kompatibilitätsleitfaden
 
-Dieser Leitfaden zeigt, wie man Punchy-Abstimmungen (Tuning) in einem Ressourcenpaket mitliefert. Das Paket wird mit Punchy geladen und entladen, sodass Sie Gegenstands- und Armpositionen korrigieren können, ohne die Mod-Konfiguration zu berühren.
+<div align="center">
+<table>
+<tr>
+<td align="center"><a href="Home">🏠</a></td>
+<td align="center"><a href="#idtop">⬆️</a></td>
+<td align="center"><a href="Home">⬅️</a></td>
+<td align="center"><a href="Punchy!-Mod-Debug-Position-DE-DE">➡️</a></td>
+</tr>
+</table>
+</div>
 
-## Wo Kompatibilitätsdateien abgelegt werden
-Innerhalb Ihres Ressourcenpakets:
-```
+<a name="idtop"> </a>
+# Leitfaden zur Kompatibilität von Ressourcenpaketen
+
+Diese Anleitung zeigt, wie man Punchy-Tuning in einem Ressourcenpaket versendet. Das Pack wird mit Punchy geladen und entladen, sodass Sie die Position von Gegenständen und Armen festlegen können, ohne die Mod-Konfiguration zu berühren.
+
+## Wo werden kompatible Dateien abgelegt?
+In Ihrem Ressourcenpaket:
+ ```
 your-resourcepack/
   pack.mcmeta
   assets/
     minecraft/
       punchy/
         compat/
-          <beliebiger_name>.json
+          <any_name>.json
 ```
-Punchy lädt jede JSON-Datei innerhalb von `assets/minecraft/punchy/compat/`.
+Punchy lädt jeden JSON in `assets/minecraft/punchy/compat/` .
 
-## Ladereihenfolge
-Punchy wendet Abstimmungen in dieser Reihenfolge an:
-1. Mod-Standardwerte
+## Auftrag laden
+Punchy wendet das Tuning in dieser Reihenfolge an:
+1. Mod-Standardeinstellungen
 2. Ihre lokale Konfiguration `config/punchy/punchy_tuning.json`
-3. Kompatibilitätsdateien aus Ressourcenpaketen
+3. Kompatible Dateien aus Ressourcenpaketen
 
-Innerhalb jeder Datei ist die Reihenfolge:
+In jeder Datei lautet die Reihenfolge:
 1. `globalItem` und `globalArm`
-2. `item`-Gruppen
+2. `item` Gruppen
 3. `itemSpecific`
 
 Spätere Ebenen überschreiben frühere.
 
-## Schneller Workflow mit dem Abstimmungswerkzeug
+## Schneller Workflow mit dem Tuning-Tool
 1. Führen Sie `/punchy debugposition` aus.
-2. Verwenden Sie die Abstimmungstasten, um Gegenstände und Arme zu bewegen.
-3. Drücken Sie `F6` zum Speichern.
-4. Kopieren Sie aus `config/punchy/creator_tuning_helper.json` in Ihre Kompatibilitätsdatei.
+2. Verwenden Sie die Stimmtasten, um Gegenstände und Arme zu bewegen.
+3. Drücken Sie zum Speichern `F6`.
+4. Kopieren Sie von `config/punchy/creator_tuning_helper.json` in Ihre Kompatibilitätsdatei.
 
 Hinweis
-`creator_tuning_helper.json` exportiert nur `item` und `itemSpecific`.
-Wenn Sie `armMesh` bearbeiten, kopieren Sie es aus `config/punchy/punchy_tuning.json`.
+ `creator_tuning_helper.json` exportiert nur `item` und `itemSpecific` .
+Wenn Sie `armMesh` bearbeiten, kopieren Sie es von `config/punchy/punchy_tuning.json` .
 
-## Überblick über die JSON-Struktur
+## Übersicht über die JSON-Struktur
 Schlüssel der obersten Ebene:
 * `customGroups`
-* `globalItem`, `globalArm`
+* `globalItem` , `globalArm`
 * `item`
 * `emptyHand`
 * `itemSpecific`
 * `armMesh`
 
-### Benutzerdefinierte Gruppen (Custom groups)
+### Benutzerdefinierte Gruppen
 Verwenden Sie Aliase, die Sie in `item` wiederverwenden können.
-```json
+ ```json
 {
   "customGroups": [
     {
@@ -76,8 +77,8 @@ Verwenden Sie Aliase, die Sie in `item` wiederverwenden können.
 }
 ```
 
-### Globale Abstimmung (Global tuning)
-```json
+### Globale Abstimmung
+ ```json
 {
   "globalItem": {
     "right": { "offY": -0.02 },
@@ -90,9 +91,9 @@ Verwenden Sie Aliase, die Sie in `item` wiederverwenden können.
 }
 ```
 
-### Gruppenabstimmung (Group tuning)
-Gilt für eine `ToolKind` oder einen benutzerdefinierten Gruppennamen.
-```json
+### Gruppen-Tuning
+Gilt für ein ToolKind oder einen benutzerdefinierten Gruppennamen.
+ ```json
 {
   "item": {
     "SWORD": {
@@ -119,9 +120,9 @@ Gilt für eine `ToolKind` oder einen benutzerdefinierten Gruppennamen.
 }
 ```
 
-### Gegenstandsspezifische Abstimmung (Item specific tuning)
-Gilt für eine spezifische Gegenstands-ID.
-```json
+### Artikelspezifische Abstimmung
+Gilt für eine Artikel-ID.
+ ```json
 {
   "itemSpecific": {
     "minecraft:diamond_sword": {
@@ -138,9 +139,9 @@ Gilt für eine spezifische Gegenstands-ID.
 }
 ```
 
-### Leere Hände (Empty hands)
+### Leere Hände
 Wird verwendet, wenn eine Hand leer ist.
-```json
+ ```json
 {
   "emptyHand": {
     "armTransforms": {
@@ -154,9 +155,9 @@ Wird verwendet, wenn eine Hand leer ist.
 }
 ```
 
-### Arm-Mesh
-Bewegt nur das Punchy-Arm-Mesh. Es bewegt den Gegenstand nicht.
-```json
+### Armnetz
+Verschiebt nur das Punchy-Armnetz. Das Element wird nicht verschoben.
+ ```json
 {
   "armMesh": {
     "global": {
@@ -167,44 +168,44 @@ Bewegt nur das Punchy-Arm-Mesh. Es bewegt den Gegenstand nicht.
 }
 ```
 
-## Posen-Felder
-`transforms` und `armTransforms` verwenden diese Felder.
+## Pose-Felder
+ `transforms` und `armTransforms` verwenden diese Felder.
 
-Gegenstandstransformationen
+Gegenstand verwandelt sich
 * `scale`, `offX`, `offY`, `offZ`
 * `rotX`, `rotY`, `rotZ`
 * `pivotX`, `pivotY`, `pivotZ`
 * `physics` kann pro Seite eingestellt werden
 
-Armtransformationen
+Arm verwandelt sich
 * `scale`, `offX`, `offY`, `offZ`
 * `rotX`, `rotY`, `rotZ`
-* `pivot` wird für Arme ignoriert
+* `pivot` wird für Waffen ignoriert
 
-## Physik-Optionen
-Sie können Physik für eine Gruppe oder einen spezifischen Gegenstand einstellen.
+## Physikoptionen
+Sie können die Physik für eine Gruppe oder ein bestimmtes Element festlegen.
 Der Wert kann sein:
-* Eine Zeichenkette wie `FULL_PENDULUM`
-* Ein Objekt mit `name` und Abstimmungsfeldern
+* Eine Zeichenfolge wie `FULL_PENDULUM`
+* Ein Objekt mit `name` und Tuning-Feldern
 * Eine Liste von Objekten. Punchy verwendet das erste gültige
 
-Physik-Felder
-* `name` eines von `NONE`, `FULL_PENDULUM`, `FORWARD_PENDULUM`
-* `limitDeg`, `limitDegUp`, `limitDegDown`, `force`, `speed`, `cameraSens`, `gravity`, `motionSens`, `invert`, `handSpace`, `enableCreaturePhysics`
+Physikbereiche
+* `name` einer von `NONE`, `FULL_PENDULUM`, `FORWARD_PENDULUM`
+* `limitDeg`, `limitDegUp`, `limitDegDown`, `force`, `speed`, `cameraSens`, `gravity`, `motionSens`, `invert`, `handSpace` , `enableCreaturePhysics`
 
-Hinweise
-* `limitDegUp` und `limitDegDown` ermöglichen es Ihnen, die Neigung nach oben und unten zu begrenzen.
-* `handSpace: true` wendet das Pendel vor den Gegenstandsrotationen an.
+Notizen
+* Mit `limitDegUp` und `limitDegDown` können Sie die Tonhöhe nach oben und unten festlegen.
+* `handSpace: true` wendet Pendel an, bevor Gegenstände rotiert werden.
 * `enableCreaturePhysics: false` deaktiviert die Bewegung innerhalb von Kreatureneimern.
 
 ## ToolKind-Listen
 Blockregeln
-* Volle Blockwürfel verwenden immer `FULL_BLOCK`.
-* Andere Blöcke können `BUILDING_BLOCKS`, `COLORED_BLOCKS`, `NATURAL_BLOCKS` oder `FUNCTIONAL_BLOCKS` verwenden, wenn der Vanilla-Tag übereinstimmt.
-* Wenn nichts übereinstimmt, verwendet Punchy `BLOCK`.
+* Vollständige Würfelblöcke verwenden immer `FULL_BLOCK`.
+* Andere Blöcke können `BUILDING_BLOCKS`, `COLORED_BLOCKS`, `NATURAL_BLOCKS` oder `FUNCTIONAL_BLOCKS` verwenden, wenn das Vanilla-Tag übereinstimmt.
+* Wenn nichts übereinstimmt, verwendet Punchy `BLOCK` .
 
-Gegenstandsarten für `item` und `itemSpecific.kind`
-```
+Artikelarten für `item` und `itemSpecific.kind`
+ ```
 AXE, PICKAXE, HOE, SWORD, SHOVEL, SHIELD, BLOCK, FULL_BLOCK, BUILDING_BLOCKS,
 COLORED_BLOCKS, NATURAL_BLOCKS, FUNCTIONAL_BLOCKS, CHEST, TORCH, LANTERN,
 FLOWER_PENDULUM, CREATURE_BUCKET, MINECART, BOAT, BUTTON_PLATE, TRAPDOOR,
@@ -213,7 +214,7 @@ MACE, SPEAR, TRIDENT, FISHING_ROD, REDSTONE, INGREDIENT
 ```
 
 Armarten für `armKind`
-```
+ ```
 AXE, PICKAXE, HOE, SWORD, SHOVEL, SHIELD, BLOCK, FULL_BLOCK, BUILDING_BLOCKS,
 COLORED_BLOCKS, NATURAL_BLOCKS, FUNCTIONAL_BLOCKS, BLOCK_DOUBLE, FOOD, BOW,
 BOW_DOUBLE, CROSSBOW, CROSSBOW_DOUBLE, SHUBBA_DUCK, MACE, SPEAR, TRIDENT,
@@ -223,8 +224,8 @@ BUCKET, FLOWER_PENDULUM
 ```
 
 ## Allgemeine Hinweise
-* `armKind` ermöglicht es einem Gegenstand, eine andere Armlogik als seine Gegenstandsart zu verwenden.
-* `armTransforms` bewegt den Arm und der Gegenstand folgt ihm.
-* Verwenden Sie `F3 + T`, um Ressourcenpakete nach dem Bearbeiten von JSON neu zu laden.
-* Benutzerdefinierte Animationen werden in `customAnimation` festgelegt und im Animationsleitfaden beschrieben.
-* `customGroups` können in jeder Kompatibilitätsdatei definiert und in einer anderen verwendet werden.
+* `armKind` ermöglicht einem Gegenstand, eine andere Armlogik als seine Gegenstandsart zu verwenden.
+* `armTransforms` bewegt den Arm und das Objekt folgt ihm.
+* Verwenden Sie `F3 + T`, um Ressourcenpakete nach der Bearbeitung von JSON neu zu laden.
+* Benutzerdefinierte Animationen werden in `customAnimation` festgelegt und im Animationshandbuch beschrieben.
+* `customGroups` kann in jeder Kompatibilitätsdatei definiert und in einer anderen verwendet werden.

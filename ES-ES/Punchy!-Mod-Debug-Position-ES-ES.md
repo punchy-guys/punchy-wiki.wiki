@@ -1,96 +1,90 @@
 <a name="idtop"></a>
-<table align="center"><tr><!-- NAVIGATION BAR -->
-        <td align="center"><!-- PREVIOUS PAGE -->
-                <a href="Punchy!-Resource-Pack-Compatibility-Guide-ES-ES">
-                <img height="30px" src="https://psop.uk/wi-l" alt="Previous page" title="Previous page"></a></td>
-        <td align="center"><!-- HOME -->
-                <a href="Home">
-                <img height="30px" src="https://psop.uk/wi-h" alt="Home" title="Home"></a></td>
-        <td align="center"><!-- NEXT PAGE -->
-                <a href="Specific-Animation-&-More-Tuning-System-ES-ES">
-                <img height="30px" src="https://psop.uk/wi-r" alt="Next page" title="Next page"></a></td>
-</tr></table>
-<br>
 
-# Tutorial de Posición de Depuración
+<div align="center">
+<table>
+<tr>
+<td align="center"><a href="Home">🏠</a></td>
+<td align="center"><a href="#idtop">⬆️</a></td>
+<td align="center"><a href="Punchy!-Resource-Pack-Compatibility-Guide-ES-ES">⬅️</a></td>
+<td align="center"><a href="Specific-Animation-&-More-Tuning-System-ES-ES">➡️</a></td>
+</tr>
+</table>
+</div>
 
-Esta guía explica cómo activar la "posición de depuración" (debug position) y cómo usar las combinaciones de teclas de ajuste para editar ítems y brazos dentro del juego.
+<a name="idtop"> </a>
+# Posición de depuración de mod
 
-## 1. Habilitar la posición de depuración
+Esta página muestra cómo habilitar la posición de depuración y cómo ajustar elementos y brazos en el juego.
 
-Usa el siguiente comando para alternar el modo.
-`/punchy debugposition`
+## 1. Activar la posición de depuración
+Ejecute este comando en el chat:
+ ```
+/punchy debugposition
+```
+Si la posición de depuración está desactivada, las teclas de sintonización no hacen nada.
 
-Cuando la posición de depuración está desactivada, las teclas de ajuste no hacen nada.
+## 2. Lo que puedes editar
+Puede editar tres contextos:
+* El artículo se transforma
+* El brazo se transforma
+* La malla del brazo se transforma
 
-## 2. Qué puedes editar
-
-El sistema de ajuste tiene un contexto y una especificidad.
-
-Objetivos de contexto:
-* Transformaciones de ítem
-* Transformaciones de brazo
-* Transformaciones de malla de brazo (Arm mesh)
-* Transformaciones proxy para cofre (chest), fluido (fluid) y partículas de encantamiento (enchant particle)
-
-Objetivos de especificidad:
-* Grupo por `ToolKind`
-* ID de ítem específico
+También puedes elegir la especificidad:
+* Agrupar por tipo de herramienta
+* ID de artículo específico
 * Valores globales
 
-La superposición en pantalla muestra el objetivo actual, selección, mano, modo y eje.
+El texto en pantalla muestra el objetivo, la mano, el modo y el eje actuales.
 
 ## 3. Combinaciones de teclas predeterminadas
+Puede cambiarlos en Controles en Punchy Tuning.
 
-Estas son las asignaciones predeterminadas en la categoría Punchy Tuning. Puedes reasignarlas en los controles de Minecraft.
-
-Navegación:
+Navegación
 * Alternar contexto: `INSERT`
-* Alternar especificidad: `PAGE UP` (Re Pág)
-* Ciclar tipo o grupo: `HOME` (Inicio)
-* Alternar mano: `PAGE DOWN` (Av Pág)
+* Alternar especificidad: `PAGE UP`
+* Clase o tipo de ciclo: `HOME`
+* Alternar mano: `PAGE DOWN`
 
-Modo de ajuste:
-* Ciclar modo: `DELETE` (Supr)
-* Ciclar eje: `END` (Fin)
+Modo de ajuste
+* Modo ciclo: `DELETE`
+* Eje de ciclo: `END`
 * Establecer eje directamente: `NUMPAD 4`, `NUMPAD 5`, `NUMPAD 6`
 
-Aplicar ajustes:
-* Aumentar valor: `UP ARROW` (Flecha Arriba)
-* Disminuir valor: `DOWN ARROW` (Flecha Abajo)
-* Mantener `Sprint` (Correr) para pasos de 5x
-* Mantener `Shift` para pasos de 0.2x
+Aplicar cambios
+* Aumentar valor: `UP ARROW`
+* Disminuir valor: `DOWN ARROW`
+* Mantenga presionado Sprint para realizar 5 pasos
+* Mantenga presionada la tecla Mayús para un paso de 0.2x
 
-Guardar y restablecer:
+Guardar y restablecer
 * Guardar ajuste: `F6`
 * Restablecer objetivo actual: `R`
-* Reflejar (espejo) objetivo actual: `F8`
+* Reflejar el objetivo actual: `F8`
 
-## 4. Detalles del comportamiento del contexto
+## 4. Cómo funcionan los contextos
+* ITEM mueve el artículo.
+* ARM mueve el brazo y el objeto lo sigue.
+* ARM MESH mueve solo la malla del brazo Punchy y no mueve el elemento.
 
-* `ITEM`: edita las transformaciones del ítem.
-* `ARM`: edita las transformaciones del brazo.
-* `ARM MESH`: edita solo la malla del brazo de Punchy, no mueve el ítem.
-* `CHEST PROXY`, `FLUID PROXY` y `ENCHANT PROXY`: editan los renders especiales en mano.
+## 5. Cómo funciona la especificidad
+* GRUPO se aplica a un ToolKind completo o a un grupo personalizado.
+*ESPECÍFICO se aplica solo al artículo que tienes.
+*GLOBAL aplica para todo.
 
-## 5. Comportamiento de especificidad
-
-* `GROUP`: se aplica a todos los ítems de un `ToolKind`.
-* `SPECIFIC`: se aplica al ítem exacto que estás sosteniendo.
-* `GLOBAL`: se aplica a cada ítem o brazo.
-
-En modo `ARM SPECIFIC`, presionar `HOME` cambia el `armKind` para el ítem sostenido. Esto permite que un ítem específico use una lógica de brazo diferente a la de su tipo de ítem.
+En el modo ARM SPECIFIC, al presionar `HOME` se cambia el tipo de brazo del elemento retenido.
 
 ## 6. Guardar y exportar
+Presione `F6` para guardar en:
+ `config/punchy/punchy_tuning.json`
 
-`F6` guarda tu ajuste en `config/punchy/punchy_tuning.json`.
+Punchy también crea:
+ `config/punchy/creator_tuning_helper.json`
 
-También escribe `config/punchy/creator_tuning_helper.json`, que contiene solo los cambios de `item` e `itemSpecific` de esta sesión. Ese archivo está listo para pegarse en un archivo de compatibilidad de paquete de recursos.
+Ese archivo auxiliar incluye solo cambios `item` y `itemSpecific`. Puede pegarlo en un archivo compatible del paquete de recursos.
 
-Si ajustaste secciones de `arm mesh` o `proxy`, copia esos bloques de `punchy_tuning.json` a tu JSON de compatibilidad manualmente.
+Si editaste la malla del brazo, copia esas partes de `punchy_tuning.json`.
 
 ## 7. Consejos
-
-* Usa `F3 + T` para recargar paquetes de recursos después de editar JSON de compatibilidad.
-* Si el modo pivote está seleccionado, solo se aplica a las transformaciones de ítem, no a brazos o proxies.
-* La notificación en el HUD es tu mejor referencia para saber qué estás editando.
+* Utilice `F3 + T` para recargar paquetes de recursos después de editar JSON.
+* El modo pivote sólo afecta a las transformaciones de elementos.
+* El texto en pantalla es la mejor manera de confirmar lo que estás editando.

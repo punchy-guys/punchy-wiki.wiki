@@ -1,3 +1,16 @@
+<a name="idtop"></a>
+
+<div align="center">
+<table>
+<tr>
+<td align="center"><a href="Home">🏠</a></td>
+<td align="center"><a href="#idtop">⬆️</a></td>
+<td align="center"><a href="Punchy!-Resource-Pack-Models-and-Geo-Mapping-EN-US">⬅️</a></td>
+<td align="center"><a href="Model-Parts-Bedrock-Items-System-API-EN-US">➡️</a></td>
+</tr>
+</table>
+</div>
+
 This guide explains how to make physics work correctly for bucket creatures in the current Punchy pipeline.
 
 Current code status:

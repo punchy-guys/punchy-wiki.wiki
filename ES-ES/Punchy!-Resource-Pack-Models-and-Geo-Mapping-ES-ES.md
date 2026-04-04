@@ -1,26 +1,27 @@
 <a name="idtop"></a>
-<table align="center"><tr><!-- NAVIGATION BAR -->
-        <td align="center"><!-- PREVIOUS PAGE -->
-                <a href="Punchy!-Model-Parts-Guide-ES-ES">
-                <img height="30px" src="https://psop.uk/wi-l" alt="Previous page" title="Previous page"></a></td>
-        <td align="center"><!-- HOME -->
-                <a href="Home">
-                <img height="30px" src="https://psop.uk/wi-h" alt="Home" title="Home"></a></td>
-        <td align="center"><!-- NEXT PAGE -->
-                <a href="Home">
-                <img height="30px" src="https://psop.uk/wi-r" alt="Next page" title="Next page"></a></td>
-</tr></table>
-<br>
-# Modelos de Paquetes de Recursos y Mapeo Geo
 
-Esta página cubre solo el mapeo Geo. Para Model Parts, usa la guía de Model Parts.
+<div align="center">
+<table>
+<tr>
+<td align="center"><a href="Home">🏠</a></td>
+<td align="center"><a href="#idtop">⬆️</a></td>
+<td align="center"><a href="Punchy!-Model-Parts-Guide-ES-ES">⬅️</a></td>
+<td align="center"><a href="Bucket-Creatures-Physics-Wiki-Model-Parts-ES-ES">➡️</a></td>
+</tr>
+</table>
+</div>
 
-## Qué hace esto
-Punchy puede mapear ítems a modelos geo de Bedrock desde tu paquete para que puedan ser renderizados y animados.
+<a name="idtop"> </a>
+# Modelos de paquetes de recursos y mapeo geográfico.
+
+Esta página cubre únicamente el mapeo geográfico. Para piezas de modelo, utilice la guía de piezas de modelo.
+
+## ¿Qué hace esto?
+Punchy puede asignar elementos a modelos geográficos de Bedrock desde su paquete para que puedan renderizarse y animarse.
 
 ## Archivos y carpetas
-Coloca los archivos así:
-```
+Coloque archivos como este:
+ ```
 your-resourcepack/
   assets/
     <namespace>/
@@ -31,21 +32,21 @@ your-resourcepack/
 ```
 
 Notas
-* El archivo de mapa puede tener cualquier nombre que termine con `rp_geo_map.json`.
-* El archivo debe estar dentro de `assets/<namespace>/punchy/`.
+* El archivo de mapa puede tener cualquier nombre que termine en `rp_geo_map.json`.
+*El archivo debe estar dentro de `assets/<namespace>/punchy/`.
 
 ## Formato de mapeo
-Usa `geo` dentro de `mappings`.
+Utilice `geo` dentro de `mappings`.
 
-Formato de objetivo
-* `namespace:item/<item_id>`
+Formato de destino
+*`namespace:item/<item_id>`
 * Ejemplo `minecraft:item/diamond_sword`
 
-Formato Geo
+Formato geográfico
 * Ejemplo `mymod:geo/diamond_sword.geo.json`
 
 Ejemplo
-```json
+ ```json
 {
   "mappings": [
     {
@@ -57,13 +58,13 @@ Ejemplo
 ```
 
 ## Mapeo condicional por encantamiento
-Puedes cambiar el modelo geo cuando el ítem tiene un encantamiento.
-Usa `require_enchant` con el id completo.
+Puedes cambiar el modelo geográfico cuando el objeto tiene un encantamiento.
+Utilice `require_enchant` con la identificación completa.
 
-El orden importa. Pon la entrada más específica primero.
+El orden importa. Coloque primero la entrada más específica.
 
 Ejemplo
-```json
+ ```json
 {
   "mappings": [
     {
@@ -80,5 +81,5 @@ Ejemplo
 ```
 
 ## Consejo de animación
-Usa `customAnimation` en el JSON de compatibilidad para elegir clips de ataque, minería, uso y reposo.
+Utilice `customAnimation` en compatibilidad JSON para elegir ataques, minería, uso y clips inactivos.
 Los nombres de los huesos en el modelo deben coincidir con los huesos del clip.

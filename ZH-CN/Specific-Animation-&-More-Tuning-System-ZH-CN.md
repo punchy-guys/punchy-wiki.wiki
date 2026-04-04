@@ -1,17 +1,18 @@
 <a name="idtop"></a>
-<table align="center"><tr><!-- NAVIGATION BAR -->
-        <td align="center"><!-- PREVIOUS PAGE -->
-                <a href="Punchy!-Mod-Debug-Position-ZH-CN">
-                <img height="30px" src="https://psop.uk/wi-l" alt="Previous page" title="Previous page"></a></td>
-        <td align="center"><!-- HOME -->
-                <a href="Home">
-                <img height="30px" src="https://psop.uk/wi-h" alt="Home" title="Home"></a></td>
-        <td align="center"><!-- NEXT PAGE -->
-                <a href="Punchy!-Model-Parts-Guide-ZH-CN">
-                <img height="30px" src="https://psop.uk/wi-r" alt="Next page" title="Next page"></a></td>
-</tr></table>
+
+<div align="center">
+<table>
+<tr>
+<td align="center"><a href="Home">🏠</a></td>
+<td align="center"><a href="#idtop">⬆️</a></td>
+<td align="center"><a href="Punchy!-Mod-Debug-Position-ZH-CN">⬅️</a></td>
+<td align="center"><a href="Punchy!-Model-Parts-Guide-ZH-CN">➡️</a></td>
+</tr>
+</table>
+</div>
+
 <br>
-# 自定义动画和调整系统
+# 动画自定义和调整系统
 
 本页面展示了如何在资源包中添加或替换动画，以及如何从兼容性 JSON 中的 `customAnimation` 调用它们。
 

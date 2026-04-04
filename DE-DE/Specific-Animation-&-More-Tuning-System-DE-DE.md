@@ -1,99 +1,83 @@
 <a name="idtop"></a>
-<table align="center"><tr><!-- NAVIGATION BAR -->
-        <td align="center"><!-- PREVIOUS PAGE -->
-                <a href="Punchy!-Mod-Debug-Position-DE-DE">
-                <img height="30px" src="https://psop.uk/wi-l" alt="Previous page" title="Previous page"></a></td>
-        <td align="center"><!-- HOME -->
-                <a href="Home">
-                <img height="30px" src="https://psop.uk/wi-h" alt="Home" title="Home"></a></td>
-        <td align="center"><!-- NEXT PAGE -->
-                <a href="Punchy!-Model-Parts-Guide-DE-DE">
-                <img height="30px" src="https://psop.uk/wi-r" alt="Next page" title="Next page"></a></td>
-</tr></table>
-<br>
-# Benutzerdefiniertes Animationssystem
 
-Diese Seite zeigt, wie Sie Animationen in einem Ressourcenpaket hinzufügen oder ersetzen und wie Sie sie über `customAnimation` in der Kompatibilitäts-JSON aufrufen.
+<div align="center">
+<table>
+<tr>
+<td align="center"><a href="Home">🏠</a></td>
+<td align="center"><a href="#idtop">⬆️</a></td>
+<td align="center"><a href="Punchy!-Mod-Debug-Position-DE-DE">⬅️</a></td>
+<td align="center"><a href="Punchy!-Model-Parts-Guide-DE-DE">➡️</a></td>
+</tr>
+</table>
+</div>
 
+<a name="idtop"> </a>
 ## Animationsdateien
 Punchy lädt diese Dateien.
 
-Erste-Person-Animationen
+Animationen aus der ersten Person
 * Basisdatei `assets/punchy/animations/player.animation.json`
-* Paketdateien `assets/minecraft/punchy/animations/*.animation.json`
+* Packdateien `assets/minecraft/punchy/animations/*.animation.json`
 
-Zusammenführungsregeln (Merge rules)
-Punchy lädt zuerst die Basisdatei. Dann lädt es alle Paketdateien und führt sie nach Clip-Namen zusammen. Wenn eine spätere Datei denselben Clip-Namen hat, ersetzt sie den alten.
+Regeln zusammenführen
+Punchy lädt zuerst die Basisdatei. Anschließend werden alle Paketdateien geladen und nach Clipnamen zusammengeführt. Wenn eine spätere Datei denselben Clipnamen hat, ersetzt sie den alten.
 
-Laden Sie nach Änderungen mit `F3 + T` neu.
+Nach Änderungen mit `F3 + T` neu laden.
 
-## Verwendung des Punchy-bbmodels
-Dies ist der vereinfachte Workflow zur Nutzung der Animationsressourcen der Mod.
+## Verwendung des Punchy-BB-Modells
+Das ist der einfache Ablauf. Sie erhalten das BB-Modell und die Standardanimation JSON von Punchy.
 
-![Desktop2026-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/924318dd-9df9-4045-83fd-8c8ca31679f0)
+Downloads
+ ```
+https://github.com/punchy-mod/punchy-wiki/blob/main/player.animation.json
+https://github.com/punchy-mod/punchy-wiki/blob/main/punchy-player.geo.bbmodel
+```
 
-Hinweise zum bbmodel
-* `right_arm` und `left_arm` sind die Hauptknochen, die die Arme des Spielers im Spiel steuern und die Animationen ausführen.
-* Innerhalb dieser werden `itemgrip_right` und `itemgrip_left` verwendet, um Gegenstände zu befestigen und zu animieren.
-* Diese Knochen senden Positions-, Rotations- und Skalierungsdaten an die Arm- und Gegenstands-Meshes.
-* Die 3D-Würfel im bbmodel dienen nur als visuelle Orientierungshilfe und werden im Spiel nicht verwendet.
+BBModel-Notizen
+* `right_arm` und `left_arm` sind die Hauptelemente, die die Arme des Spielers im Spiel steuern und die Animationen ausführen.
+* In ihnen werden `itemgrip_right` und `itemgrip_left` verwendet, um Elemente anzuhängen und zu animieren.
+* Diese Knochen senden Positions-, Rotations- und Skalierungsdaten an die Arm- und Gegenstandsnetze.
+* Die 3D-Würfel im BB-Modell dienen nur zur visuellen Orientierung und werden im Spiel nicht verwendet.
 
-### 📥 Dateien herunterladen
-[**Klicke hier, um das Animationspaket herunterzuladen (.zip)**](https://github.com/punchy-mod/punchy-wiki/releases/download/Release/Punchy.Custom.Animation.Files.zip)
+1. Öffnen Sie das Punchy-BB-Modell in Blockbench.
+2. Bearbeiten oder erstellen Sie Ihre Animationen.
+3. Export nach `.animation.json` .
+4. Legen Sie es unter `assets/minecraft/punchy/animations/` in Ihren Rucksack.
+5. Rufen Sie den Clipnamen in `customAnimation` oder in `default_animations` auf.
+6. Neu laden mit `F3 + T` .
 
-**Im Paket enthaltene Dateien:**
-* `player.animation.json`
-* `punchy-player.geo.bbmodel`
+Notizen
+* Behalten Sie die gleichen Knochennamen bei.
+* Wenn bereits ein Clipname vorhanden ist, wird dieser durch Ihre Datei ersetzt.
 
-> ⚠️⚠️ **Die Verwendung des Global-Space zeichnet die Animation in Weltkoordinaten auf. Im Spiel wendet Punchy Knochentransformationen im Local-Space an und übernimmt zudem die Transformationen der Eltern-Objekte (Arm, Kamera usw.). Das bedeutet, dass bei einer Global-Animation die Transformationen doppelt angewendet werden: einmal durch die aufgezeichneten globalen Werte und ein zweites Mal durch die Eltern-Hierarchie. Das führt zu Offsets und Rotationen, die im Spiel verzerrt oder „kaputt“ aussehen. Für Punchy-Animationen müssen Sie im Local-Space animieren, damit die Keys relativ zum Eltern-Knochen gespeichert werden – genau so, wie das Spiel sie verarbeitet.** ⚠️⚠️
-
----
-
-### 🎥 Erforderlich: Cameras Plugin
-<img width="259" height="115" alt="Cameras Plugin" src="https://github.com/user-attachments/assets/1fd87141-8d22-4b45-bbb3-2f21eb6ad337" />
-
-Stellen Sie sicher, dass Sie das **Cameras Plugin** installiert haben, bevor Sie das Modell öffnen, um die Erste-Person-Kamera zu aktivieren.
-
-[Cameras Plugin auf GitHub](https://github.com/JannisX11/blockbench-plugins/tree/master/plugins/cameras.js)
-
----
-
-### 🛠️ Workflow-Schritte
-1. **Öffnen** Sie das Punchy bbmodel in Blockbench.
-2. **Bearbeiten oder erstellen** Sie Ihre Animationen.
-3. **Exportieren** Sie zu `.animation.json`.
-4. **Platzieren** Sie die Datei in `assets/minecraft/punchy/animations/` innerhalb Ihres Pakets.
-5. **Rufen** Sie den Clip-Namen in `customAnimation` auf.
-6. **Laden** Sie mit `F3 + T` neu.
-
-Hinweise
-* Behalten Sie dieselben Knochennamen bei.
-* Wenn ein Clip-Name bereits existiert, ersetzt Ihre Datei ihn.
-
-## customAnimation Einträge
-Sie können `customAnimation` innerhalb von `item`, `itemSpecific` oder `emptyHand` verwenden.
+##customAnimation-Einträge
+Sie können `customAnimation` innerhalb von `item` , `itemSpecific` oder `emptyHand` verwenden.
 Das Feld `type` unterscheidet nicht zwischen Groß- und Kleinschreibung und ignoriert Leerzeichen, Bindestriche und Unterstriche.
 
 Unterstützte Typen
-* `attack` verwendet die Combo-Reihenfolge `var_1`, `var_2`, `var_3`
+* `attack` verwendet die Kombinationsreihenfolge `var_1`, `var_2`, `var_3`
   * Optional `critical_hit` für kritische Treffer
-* `mining` verwendet `name` oder `var_1`
+* `mining` verwendet `name` oder `var_1` (Legacy-Version)
+* `mining_v2` verwendet `start`, `looping` und `end` für Animationsphasen
 * `useItem` verwendet `name` oder `var_1`
-* `hand_in` und `hand_out` werden beim Gegenstandswechsel abgespielt
-* `falling_on_ground` loopt beim Fallen auf den Boden
-* `falling_on_water` loopt beim Fallen ins Wasser, fällt auf Boden zurück, falls nicht vorhanden
-* `inspect` wird bei der Inspektionstaste abgespielt
-* `triggerable` wird bei einer benutzerdefinierten Taste abgespielt
-* `idle` ist für animierte Gegenstandsmodelle
+* `eating` verwendet `start`, `looping` und `end` (optional `skip_blend_in`: wahr/falsch)
+* `drinking` verwendet `start`, `looping` und `end` (optional `skip_blend_in`: wahr/falsch)
+* `spear_charge` verwendet `stage_1`, `stage_2` und `stage_3`
+* `hand_in` und `hand_out` spielen beim Gegenstandstausch
+* `falling_on_ground` macht eine Schleife, während es zu Boden fällt
+* `falling_on_water` macht eine Schleife, während es ins Wasser fällt, und fällt zurück auf den Boden
+* `inspect` spielt auf der Prüftaste
+* `triggerable` spielt auf einem benutzerdefinierten Schlüssel
+* `idle` ist für animierte Artikelmodelle
 
 Beispiel
-```json
+ ```json
 {
   "itemSpecific": {
     "minecraft:lantern": {
       "customAnimation": [
         { "type": "attack", "var_1": "lantern_attack_1", "var_2": "lantern_attack_2", "critical_hit": "lantern_attack_crit" },
-        { "type": "mining", "name": "lantern_mining" },
+        { "type": "mining_v2", "start": "lantern_mine_start", "looping": "lantern_mine_loop", "end": "lantern_mine_end" },
         { "type": "useItem", "name": "lantern_use" },
         { "type": "hand_in", "name": "lantern_hand_in" },
         { "type": "hand_out", "name": "lantern_hand_out" },
@@ -108,30 +92,65 @@ Beispiel
 ```
 
 Wichtige Hinweise
-* `useItem` ist der einzige gültige Verwendungstyp. `use` wird ignoriert.
-* `loop_speed_max` und `loop_speed_ramp` funktionieren nur bei loopenden Clips.
+* `useItem` ist der einzig gültige Verwendungstyp.  `use` wird ignoriert.
+* `loop_speed_max` und `loop_speed_ramp` funktionieren nur bei sich wiederholenden Clips.
 * Wenn der Clip nicht existiert, verwendet Punchy seine Standardlogik.
-* Nur der erste Eintrag jedes Typs wird verwendet, außer `triggerable`, der nach Taste übereinstimmt.
+* Es wird nur der erste Eintrag jedes Typs verwendet, mit Ausnahme von `triggerable`, der nach Schlüssel übereinstimmt.
+* Für das Targeting umbenannter Elemente in `itemSpecific` verwenden Sie `renamed` und ein eindeutiges Schlüsselsuffix wie `minecraft:totem_of_undying#patrick`.
+
+## Standardanimationen (default_animations)
+Sie können globale Standardanimationen für den Player direkt im JSON definieren, ohne Element für Element anzugeben. Dies wird im Stammverzeichnis der Kompatibilitätsdatei abgelegt:
+
+```json
+{
+  "default_animations": [
+    {
+      "type": "mining_v2",
+      "start": "new_punch_start",
+      "looping": "new_punch_loop",
+      "end": "new_punch_end"
+    },
+    {
+      "type": "attack",
+      "var_1": "new_punch_attack"
+    },
+    {
+      "type": "eating",
+      "skip_blend_in": true,
+      "start": "eat_start",
+      "looping": "eat_loop",
+      "end": "eat_end"
+    },
+    {
+      "type": "drinking",
+      "skip_blend_in": true,
+      "start": "drink_start",
+      "looping": "drink_loop",
+      "end": "drink_end"
+    }
+  ]
+}
+```
 
 ## Linke und rechte Suffixe
 Wenn Sie `_left` oder `_right` hinzufügen, verwendet Punchy die Hand, die die Aktion ausgelöst hat.
-Wenn Sie keine Suffixe hinzufügen, wird `name` so verwendet, wie er ist.
-Wenn der gewählte Clip `dual_handed` hat, wird er mit beiden Händen abgespielt.
+Wenn Sie keine Suffixe hinzufügen, wird `name` unverändert verwendet.
+Wenn der ausgewählte Clip `dual_handed` hat, wird er mit beiden Händen abgespielt.
 
-## Auslösbare Tasten (Triggerable keys)
-Beispiele für gültige Tasten
+## Auslösbare Tasten
+Beispiele für gültige Schlüssel
 * `G`, `H`, `1`, `0`
 * `F1` bis `F25`
 * `INSERT`, `HOME`, `PAGEUP`, `PAGEDOWN`, `END`
 * `NUMPAD5`, `KP5`, `KEY.KEYPAD.5`
 
-Wenn mehrere auslösbare Einträge existieren, verwendet Punchy den ersten, der mit der Taste übereinstimmt.
+Wenn mehrere auslösbare Einträge vorhanden sind, verwendet Punchy den ersten, der zum Schlüssel passt.
 
-## Auf dem letzten Frame halten
-Sie können `loop` auf `hold_on_last_frame` setzen, um auf der letzten Pose einzufrieren.
+## Letztes Bild halten
+Sie können `loop` auf `hold_on_last_frame` setzen, um bei der letzten Pose einzufrieren.
 
 Beispiel
-```json
+ ```json
 {
   "animations": {
     "shield_hold": {
@@ -143,11 +162,12 @@ Beispiel
 ```
 
 ## Effekte und Zeitleiste
-Punchy liest Effekte aus `effects`, `effect`, `events`, `event` und `timeline`.
-Sie können eine Zeichenkette, ein Array oder ein Objekt verwenden. Verwenden Sie Semikolons, um mehrere Effekte in einer Zeichenkette zu trennen.
+Punchy liest Effekte von `effects` , `effect` , `events` , `event` und `timeline` .
+Sie können eine Zeichenfolge, ein Array oder ein Objekt verwenden. Verwenden Sie Semikolons, um mehrere Effekte in einer Zeichenfolge zu trennen.
 
-Häufige Effekte
+Häufige Auswirkungen
 * `dual_handed`
+* `sync_walk_arms` (mit `dual_handed` verwenden, um beide Arme beim Gehen/Sprint/kameragesteuerten Schwanken mit leichteren Bewegungen synchron zu halten)
 * `disable_tuning`
 * `disable_arm_tuning`
 * `start_mesh_animation`, `loadstart`, `load_start`
@@ -155,8 +175,8 @@ Häufige Effekte
 * `hide_left_switch_item` und `hide_right_switch_item`
 * `hide_item`
 
-Beispiel für Zeitleiste
-```json
+Beispiel für eine Zeitleiste
+ ```json
 {
   "animations": {
     "swap_demo": {
@@ -169,11 +189,24 @@ Beispiel für Zeitleiste
 }
 ```
 
+Beispiel für einen Zweihand-Synchronlauf
+ ```json
+{
+  "animations": {
+    "inspect_dual_demo": {
+      "timeline": {
+        "0.0": "dual_handed;sync_walk_arms;"
+      }
+    }
+  }
+}
+```
+
 ## Soundeffekte
-Sie können `sound_effects` in der Animations-JSON hinzufügen.
+Sie können `sound_effects` im Animations-JSON hinzufügen.
 
 Beispiel
-```json
+ ```json
 {
   "animations": {
     "charge": {
@@ -186,6 +219,6 @@ Beispiel
 }
 ```
 
-Sound-Regeln
-* Punchy liest `assets/punchy/sounds/animationssounds/<name>.ogg`.
-* Wenn Sie neue Soundnamen hinzufügen, fügen Sie `assets/punchy/sounds.json` hinzu.
+Gute Regeln
+* Punchy liest `assets/punchy/sounds/animationssounds/<name>.ogg` .
+* Wenn Sie neue Soundnamen hinzufügen, schließen Sie `assets/punchy/sounds.json` .json `.son` ein.

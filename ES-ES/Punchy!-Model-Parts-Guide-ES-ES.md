@@ -1,40 +1,41 @@
 <a name="idtop"></a>
-<table align="center"><tr><!-- NAVIGATION BAR -->
-        <td align="center"><!-- PREVIOUS PAGE -->
-                <a href="Specific-Animation-&-More-Tuning-System-ES-ES">
-                <img height="30px" src="https://psop.uk/wi-l" alt="Previous page" title="Previous page"></a></td>
-        <td align="center"><!-- HOME -->
-                <a href="Home">
-                <img height="30px" src="https://psop.uk/wi-h" alt="Home" title="Home"></a></td>
-        <td align="center"><!-- NEXT PAGE -->
-                <a href="Punchy!-Resource-Pack-Models-and-Geo-Mapping-ES-ES">
-                <img height="30px" src="https://psop.uk/wi-r" alt="Next page" title="Next page"></a></td>
-</tr></table>
-<br>
-# Guía de Model Parts
 
-Las Model Parts (Partes del Modelo) son modelos JSON de ítems normales que Punchy renderiza cuando sostienes un ítem. Puedes animarlos si los nombres de los huesos coinciden con tus clips de animación.
+<div align="center">
+<table>
+<tr>
+<td align="center"><a href="Home">🏠</a></td>
+<td align="center"><a href="#idtop">⬆️</a></td>
+<td align="center"><a href="Specific-Animation-&-More-Tuning-System-ES-ES">⬅️</a></td>
+<td align="center"><a href="Punchy!-Resource-Pack-Models-and-Geo-Mapping-ES-ES">➡️</a></td>
+</tr>
+</table>
+</div>
+
+<a name="idtop"> </a>
+# Guía de piezas del modelo.
+
+Las piezas del modelo son modelos JSON de elementos normales que Punchy representa cuando sostienes un elemento. Puedes animarlos si los nombres de los huesos coinciden con tus clips de animación.
 
 ## Configuración rápida
-### 1. Crear un archivo de mapeo
-Crea un archivo JSON que termine en `rp_geo_map.json` dentro de:
-```
+### 1. Cree un archivo de mapeo
+Crea un archivo JSON que termine con `rp_geo_map.json` dentro:
+ ```
 assets/<namespace>/punchy/
 ```
 
-### 2. Mapear el ítem a un modelo
-Usa `model` en la entrada de mapeo.
+### 2. Asigne el elemento a un modelo
+Utilice `model` en la entrada de asignación.
 
-Formato de objetivo
-* `namespace:item/<item_id>`
+Formato de destino
+*`namespace:item/<item_id>`
 * Ejemplo `minecraft:item/end_crystal`
 
-Formato de modelo
-* Id completo `mymod:models/item/end_crystal.json`
-* Id corto `mymod:item/end_crystal`
+Formato del modelo
+* Identificación completa `mymod:models/item/end_crystal.json`
+* Identificación corta `mymod:item/end_crystal`
 
 Ejemplo `rp_geo_map.json`:
-```json
+ ```json
 {
   "mappings": [
     {
@@ -45,39 +46,39 @@ Ejemplo `rp_geo_map.json`:
 }
 ```
 
-### 3. Crear el archivo de modelo
+### 3. Cree el archivo del modelo
 Pon el modelo aquí:
-```
+ ```
 assets/<namespace>/models/item/<model_name>.json
 ```
 
-### 4. Añadir texturas
-Las texturas usan el atlas de ítems. Ponlas aquí:
-```
+### 4. Añade texturas
+Las texturas utilizan el atlas de elementos. Ponlos aquí:
+ ```
 assets/<namespace>/textures/item/
 ```
 
 ### 5. Recargar
 Presiona `F3 + T` en el juego.
 
-## Reglas de modelos
-* El modelo debe incluir `elements` o será ignorado.
-* `groups` se convierten en huesos. Si no usas grupos, los nombres de los elementos se convierten en huesos.
-* `texture_size` es soportado para texturas que no sean de 16x16.
-* Usa el atlas de ítems estándar.
+## Reglas modelo
+* El modelo debe incluir `elements` o se ignora.
+*`groups` se convierten en huesos. Si no utiliza grupos, los nombres de los elementos se convierten en huesos.
+* `texture_size` es compatible con texturas que no sean de 16x16.
+* Utiliza el atlas de elementos estándar.
 
 ## Opciones de iluminación
-Añade esto por `element` en el JSON del modelo.
+Agréguelos según `element` en el modelo JSON.
 
-### light_emission
-Rango 0 a 17. Más alto es más brillante.
+### emisión_de_luz
+Rango de 0 a 17. Cuanto más alto es más brillante.
 
-### world_light
-Si es verdadero (true), el elemento contribuye a la luz de la mano para los shaders.
-Esto no crea luz real en el mundo.
+### luz_mundial
+Si es verdadero, el elemento contribuye a la iluminación manual para los sombreadores.
+Esto no crea luz en el mundo real.
 
 Ejemplo
-```json
+ ```json
 {
   "from": [1, 1, 1],
   "to": [3, 3, 3],
@@ -87,12 +88,12 @@ Ejemplo
 }
 ```
 
-## Notas de shaders
-* La luz de mano depende de Iris y una opción de shader como Dynamic Handlight.
-* Si los shaders están apagados, `world_light` no tiene efecto.
+## Notas del sombreador
+* La luz de mano depende del iris y de una opción de sombreado como Dynamic Handlight.
+* Si los sombreadores están desactivados, `world_light` no tiene ningún efecto.
 * `light_emission` todavía afecta el brillo.
 
 ## Solución de problemas
-* El modelo no se muestra. Comprueba la ubicación del archivo de mapa y el id del modelo.
-* Sin animación. Los nombres de los huesos deben coincidir con tus clips de animación.
-* Sin luz de mano. Asegúrate de que al menos un elemento tenga `world_light: true` y los shaders estén habilitados.
+*El modelo no se muestra. Verifique la ubicación del archivo del mapa y la identificación del modelo.
+* Sin animación. Los nombres de los huesos deben coincidir con sus clips de animación.
+* Sin luz de mano. Asegúrese de que al menos un elemento tenga `world_light: true` y los sombreadores estén habilitados.

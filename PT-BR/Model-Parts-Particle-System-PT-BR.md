@@ -1,3 +1,16 @@
+<a name="idtop"></a>
+
+<div align="center">
+<table>
+<tr>
+<td align="center"><a href="Home">🏠</a></td>
+<td align="center"><a href="#idtop">⬆️</a></td>
+<td align="center"><a href="Model-Parts-Bedrock-Items-System-API-PT-BR">⬅️</a></td>
+<td align="center"><a href="Home">➡️</a></td>
+</tr>
+</table>
+</div>
+
 Documentacao do sistema de particulas usado nos Model Parts / Bedrock Items do Punchy.
 
 Este documento descreve a API de particulas em JSON (low-code) para Model Parts / Bedrock Items do Punchy.

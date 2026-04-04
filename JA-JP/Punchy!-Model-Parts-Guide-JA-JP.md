@@ -1,40 +1,41 @@
 <a name="idtop"></a>
-<table align="center"><tr><!-- NAVIGATION BAR -->
-        <td align="center"><!-- PREVIOUS PAGE -->
-                <a href="Specific-Animation-&-More-Tuning-System-JA-JP">
-                <img height="30px" src="https://psop.uk/wi-l" alt="Previous page" title="Previous page"></a></td>
-        <td align="center"><!-- HOME -->
-                <a href="Home">
-                <img height="30px" src="https://psop.uk/wi-h" alt="Home" title="Home"></a></td>
-        <td align="center"><!-- NEXT PAGE -->
-                <a href="Punchy!-Resource-Pack-Models-and-Geo-Mapping-JA-JP">
-                <img height="30px" src="https://psop.uk/wi-r" alt="Next page" title="Next page"></a></td>
-</tr></table>
-<br>
+
+<div align="center">
+<table>
+<tr>
+<td align="center"><a href="Home">🏠</a></td>
+<td align="center"><a href="#idtop">⬆️</a></td>
+<td align="center"><a href="Specific-Animation-&-More-Tuning-System-JA-JP">⬅️</a></td>
+<td align="center"><a href="Punchy!-Resource-Pack-Models-and-Geo-Mapping-JA-JP">➡️</a></td>
+</tr>
+</table>
+</div>
+
+<a name="idtop"> </a>
 # モデルパーツガイド
 
-モデルパーツ (Model Parts) は、アイテムを持っているときに Punchy がレンダリングする通常のアイテム JSON モデルです。ボーン名がアニメーションクリップと一致する場合、それらをアニメーション化できます。
+モデル パーツは、アイテムを持ったときに Punchy がレンダリングする通常のアイテムの JSON モデルです。ボーン名がアニメーション クリップと一致する場合は、アニメーション化できます。
 
 ## クイックセットアップ
-### 1. マッピングファイルを作成する
-以下の中に `rp_geo_map.json` で終わる JSON ファイルを作成します:
-```
+### 1. マッピング ファイルを作成する
+内部に `rp_geo_map.json` で終わる JSON ファイルを作成します。
+ ```
 assets/<namespace>/punchy/
 ```
 
 ### 2. アイテムをモデルにマッピングする
-マッピングエントリで `model` を使用します。
+マッピング エントリで `model` を使用します。
 
-ターゲット形式
+対象フォーマット
 * `namespace:item/<item_id>`
 * 例 `minecraft:item/end_crystal`
 
 モデル形式
 * 完全な ID `mymod:models/item/end_crystal.json`
-* 短い ID `mymod:item/end_crystal`
+* 短縮 ID `mymod:item/end_crystal`
 
-例 `rp_geo_map.json`:
-```json
+例 `rp_geo_map.json` :
+ ```json
 {
   "mappings": [
     {
@@ -46,38 +47,38 @@ assets/<namespace>/punchy/
 ```
 
 ### 3. モデルファイルを作成する
-モデルをここに置きます:
-```
+ここにモデルを置きます:
+ ```
 assets/<namespace>/models/item/<model_name>.json
 ```
 
 ### 4. テクスチャを追加する
-テクスチャはアイテムアトラスを使用します。ここに置きます:
-```
+テクスチャはアイテムアトラスを使用します。それらをここに置きます:
+ ```
 assets/<namespace>/textures/item/
 ```
 
 ### 5. リロード
-ゲーム内で `F3 + T` を押します。
+ゲーム内で `F3 + T` を押してください。
 
-## モデルルール
+## モデルのルール
 * モデルには `elements` が含まれている必要があります。そうでない場合は無視されます。
-* `groups` はボーンになります。グループを使用しない場合、要素名がボーンになります。
-* `texture_size` は、16x16 以外のテクスチャでサポートされています。
-* 標準のアイテムアトラスを使用します。
+* `groups` がボーンになります。グループを使用しない場合、要素名はボーンになります。
+* `texture_size` は 16x16 以外のテクスチャでサポートされます。
+※標準品アトラスを使用します。
 
-## ライティングオプション
-モデル JSON の `element` ごとにこれらを追加します。
+## 照明オプション
+これらをモデル JSON の `element` ごとに追加します。
 
-### light_emission
-範囲 0 から 17。高いほど明るくなります。
+### 発光
+範囲は 0 ～ 17。大きいほど明るくなります。
 
-### world_light
-true の場合、要素はシェーダーの手のライトに寄与します。
-これは現実の世界の光を作成しません。
+### ワールドライト
+true の場合、要素はシェーダーのハンド ライトに寄与します。
+これでは現実世界の光は作成されません。
 
 例
-```json
+ ```json
 {
   "from": [1, 1, 1],
   "to": [3, 3, 3],
@@ -87,12 +88,12 @@ true の場合、要素はシェーダーの手のライトに寄与します。
 }
 ```
 
-## シェーダーに関する注意
-* 手のライトは、Iris と Dynamic Handlight などのシェーダーオプションに依存します。
-* シェーダーがオフの場合、`world_light` は効果がありません。
+## シェーダーノート
+* ハンドライトはアイリスとダイナミック ハンドライトなどのシェーダ オプションに依存します。
+* シェーダがオフの場合、`world_light` は効果がありません。
 * `light_emission` は依然として明るさに影響します。
 
 ## トラブルシューティング
-* モデルが表示されない。マップファイルの場所とモデル ID を確認してください。
-* アニメーションがない。ボーン名はアニメーションクリップと一致する必要があります。
-* 手のライトがない。少なくとも1つの要素に `world_light: true` があり、シェーダーが有効になっていることを確認してください。
+※モデルは表示されていません。マップ ファイルの場所とモデル ID を確認します。
+※アニメーションはありません。ボーン名はアニメーション クリップと一致する必要があります。
+※手元ライトはありません。少なくとも 1 つの要素に `world_light: true` があり、シェーダーが有効になっていることを確認してください。

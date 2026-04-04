@@ -1,15 +1,16 @@
 <a name="idtop"></a>
-<table align="center"><tr><!-- NAVIGATION BAR -->
-        <td align="center"><!-- PREVIOUS PAGE -->
-                <a href="Punchy!-Mod-Debug-Position-PT-BR">
-                <img height="30px" src="https://psop.uk/wi-l" alt="Previous page" title="Previous page"></a></td>
-        <td align="center"><!-- HOME -->
-                <a href="Home">
-                <img height="30px" src="https://psop.uk/wi-h" alt="Home" title="Home"></a></td>
-        <td align="center"><!-- NEXT PAGE -->
-                <a href="Punchy!-Model-Parts-Guide-PT-BR">
-                <img height="30px" src="https://psop.uk/wi-r" alt="Next page" title="Next page"></a></td>
-</tr></table>
+
+<div align="center">
+<table>
+<tr>
+<td align="center"><a href="Home">🏠</a></td>
+<td align="center"><a href="#idtop">⬆️</a></td>
+<td align="center"><a href="Punchy!-Mod-Debug-Position-PT-BR">⬅️</a></td>
+<td align="center"><a href="Punchy!-Model-Parts-Guide-PT-BR">➡️</a></td>
+</tr>
+</table>
+</div>
+
 <br>
 # Sistema de Animações Custom e Ajustes
 

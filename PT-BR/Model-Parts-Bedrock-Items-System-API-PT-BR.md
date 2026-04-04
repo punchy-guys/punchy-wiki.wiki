@@ -1,3 +1,16 @@
+<a name="idtop"></a>
+
+<div align="center">
+<table>
+<tr>
+<td align="center"><a href="Home">🏠</a></td>
+<td align="center"><a href="#idtop">⬆️</a></td>
+<td align="center"><a href="Bucket-Creatures-Physics-Wiki-Model-Parts-PT-BR">⬅️</a></td>
+<td align="center"><a href="Model-Parts-Particle-System-PT-BR">➡️</a></td>
+</tr>
+</table>
+</div>
+
 Guia detalhado da API de Model Parts do Punchy (Bedrock-like items), com foco em:
 
 - `definitions` (JSON principal)

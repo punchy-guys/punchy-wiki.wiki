@@ -1,28 +1,29 @@
 <a name="idtop"></a>
-<table align="center"><tr><!-- NAVIGATION BAR -->
-        <td align="center"><!-- PREVIOUS PAGE -->
-                <a href="Specific-Animation-&-More-Tuning-System-DE-DE">
-                <img height="30px" src="https://psop.uk/wi-l" alt="Previous page" title="Previous page"></a></td>
-        <td align="center"><!-- HOME -->
-                <a href="Home">
-                <img height="30px" src="https://psop.uk/wi-h" alt="Home" title="Home"></a></td>
-        <td align="center"><!-- NEXT PAGE -->
-                <a href="Punchy!-Resource-Pack-Models-and-Geo-Mapping-DE-DE">
-                <img height="30px" src="https://psop.uk/wi-r" alt="Next page" title="Next page"></a></td>
-</tr></table>
-<br>
-# Modellteile-Leitfaden
 
-Modellteile (Model Parts) sind normale Gegenstands-JSON-Modelle, die Punchy rendert, wenn Sie einen Gegenstand halten. Sie können sie animieren, wenn die Knochennamen mit Ihren Animationsclips übereinstimmen.
+<div align="center">
+<table>
+<tr>
+<td align="center"><a href="Home">🏠</a></td>
+<td align="center"><a href="#idtop">⬆️</a></td>
+<td align="center"><a href="Specific-Animation-&-More-Tuning-System-DE-DE">⬅️</a></td>
+<td align="center"><a href="Punchy!-Resource-Pack-Models-and-Geo-Mapping-DE-DE">➡️</a></td>
+</tr>
+</table>
+</div>
+
+<a name="idtop"> </a>
+# Leitfaden für Modellteile
+
+Modellteile sind normale Element-JSON-Modelle, die Punchy rendert, wenn Sie ein Element halten. Sie können sie animieren, wenn die Knochennamen mit Ihren Animationsclips übereinstimmen.
 
 ## Schnelle Einrichtung
-### 1. Eine Mapping-Datei erstellen
-Erstellen Sie eine JSON-Datei, die auf `rp_geo_map.json` endet, innerhalb von:
-```
+### 1. Erstellen Sie eine Zuordnungsdatei
+Erstellen Sie eine JSON-Datei, die mit `rp_geo_map.json` endet:
+ ```
 assets/<namespace>/punchy/
 ```
 
-### 2. Den Gegenstand einem Modell zuordnen
+### 2. Ordnen Sie das Element einem Modell zu
 Verwenden Sie `model` im Mapping-Eintrag.
 
 Zielformat
@@ -31,10 +32,10 @@ Zielformat
 
 Modellformat
 * Vollständige ID `mymod:models/item/end_crystal.json`
-* Kurze ID `mymod:item/end_crystal`
+* Kurz-ID `mymod:item/end_crystal`
 
 Beispiel `rp_geo_map.json`:
-```json
+ ```json
 {
   "mappings": [
     {
@@ -45,39 +46,39 @@ Beispiel `rp_geo_map.json`:
 }
 ```
 
-### 3. Die Modelldatei erstellen
-Legen Sie das Modell hier ab:
-```
+### 3. Erstellen Sie die Modelldatei
+Stellen Sie das Modell hier ein:
+ ```
 assets/<namespace>/models/item/<model_name>.json
 ```
 
 ### 4. Texturen hinzufügen
-Texturen verwenden den Gegenstandsatlas. Legen Sie sie hier ab:
-```
+Texturen verwenden den Artikelatlas. Platzieren Sie sie hier:
+ ```
 assets/<namespace>/textures/item/
 ```
 
 ### 5. Neu laden
-Drücken Sie `F3 + T` im Spiel.
+Drücken Sie im Spiel `F3 + T`.
 
 ## Modellregeln
 * Das Modell muss `elements` enthalten, sonst wird es ignoriert.
-* `groups` werden zu Knochen. Wenn Sie keine Gruppen verwenden, werden Elementnamen zu Knochen.
-* `texture_size` wird für nicht-16x16 Texturen unterstützt.
-* Verwendet den Standard-Gegenstandsatlas.
+* `groups` werden zu Knochen. Wenn Sie keine Gruppen verwenden, werden Elementnamen zu Bones.
+* `texture_size` wird für Nicht-16x16-Texturen unterstützt.
+* Verwendet den Standardartikelatlas.
 
 ## Beleuchtungsoptionen
-Fügen Sie diese pro `element` in der Modell-JSON hinzu.
+Fügen Sie diese gemäß `element` im Modell-JSON hinzu.
 
-### light_emission
-Bereich 0 bis 17. Höher ist heller.
+### Lichtemission
+Bereich 0 bis 17. Je höher, desto heller.
 
 ### world_light
-Wenn wahr (true), trägt das Element zum Handlicht für Shader bei.
-Dies erzeugt kein echtes Weltlicht.
+Wenn „true“, trägt das Element zum Handlicht für Shader bei.
+Dadurch entsteht kein reales Licht.
 
 Beispiel
-```json
+ ```json
 {
   "from": [1, 1, 1],
   "to": [3, 3, 3],
@@ -87,12 +88,12 @@ Beispiel
 }
 ```
 
-## Shader-Hinweise
+## Shader-Notizen
 * Handlicht hängt von Iris und einer Shader-Option wie Dynamic Handlight ab.
-* Wenn Shader ausgeschaltet sind, hat `world_light` keine Wirkung.
+* Wenn die Shader ausgeschaltet sind, hat `world_light` keine Auswirkung.
 * `light_emission` beeinflusst immer noch die Helligkeit.
 
 ## Fehlerbehebung
-* Modell wird nicht angezeigt. Überprüfen Sie den Speicherort der Map-Datei und die Modell-ID.
+* Modell wird nicht angezeigt. Überprüfen Sie den Speicherort der Kartendatei und die Modell-ID.
 * Keine Animation. Knochennamen müssen mit Ihren Animationsclips übereinstimmen.
 * Kein Handlicht. Stellen Sie sicher, dass mindestens ein Element `world_light: true` hat und Shader aktiviert sind.

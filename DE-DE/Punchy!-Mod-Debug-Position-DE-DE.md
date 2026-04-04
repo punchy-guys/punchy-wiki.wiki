@@ -1,89 +1,90 @@
 <a name="idtop"></a>
-<table align="center"><tr><!-- NAVIGATION BAR -->
-        <td align="center"><!-- PREVIOUS PAGE -->
-                <a href="Punchy!-Resource-Pack-Compatibility-Guide-DE-DE">
-                <img height="30px" src="https://psop.uk/wi-l" alt="Previous page" title="Previous page"></a></td>
-        <td align="center"><!-- HOME -->
-                <a href="Home">
-                <img height="30px" src="https://psop.uk/wi-h" alt="Home" title="Home"></a></td>
-        <td align="center"><!-- NEXT PAGE -->
-                <a href="Specific-Animation-&-More-Tuning-System-DE-DE">
-                <img height="30px" src="https://psop.uk/wi-r" alt="Next page" title="Next page"></a></td>
-</tr></table>
-<br>
-# Debug-Position und Abstimmungsleitfaden
 
-Diese Seite zeigt, wie Sie die Debug-Position aktivieren und Gegenstände sowie Arme im Spiel anpassen können.
+<div align="center">
+<table>
+<tr>
+<td align="center"><a href="Home">🏠</a></td>
+<td align="center"><a href="#idtop">⬆️</a></td>
+<td align="center"><a href="Punchy!-Resource-Pack-Compatibility-Guide-DE-DE">⬅️</a></td>
+<td align="center"><a href="Specific-Animation-&-More-Tuning-System-DE-DE">➡️</a></td>
+</tr>
+</table>
+</div>
 
-## 1. Debug-Position einschalten
+<a name="idtop"> </a>
+# Mod-Debug-Position
+
+Auf dieser Seite erfahren Sie, wie Sie die Debug-Position aktivieren und Gegenstände und Waffen im Spiel anpassen.
+
+## 1. Aktivieren Sie die Debug-Position
 Führen Sie diesen Befehl im Chat aus:
-```
+ ```
 /punchy debugposition
 ```
-Wenn die Debug-Position ausgeschaltet ist, bewirken die Abstimmungstasten nichts.
+Wenn die Debug-Position ausgeschaltet ist, haben die Stimmtasten keine Funktion.
 
 ## 2. Was Sie bearbeiten können
 Sie können drei Kontexte bearbeiten:
-* Gegenstandstransformationen (Item transforms)
-* Armtransformationen (Arm transforms)
-* Arm-Mesh-Transformationen (Arm mesh transforms)
+* Gegenstand verwandelt sich
+* Armtransformationen
+* Armnetz verwandelt sich
 
-Sie können auch die Spezifität wählen:
-* Gruppe nach ToolKind
-* Spezifische Gegenstands-ID
+Sie können auch die Spezifität auswählen:
+* Nach ToolArt gruppieren
+* Spezifische Artikel-ID
 * Globale Werte
 
 Der Text auf dem Bildschirm zeigt das aktuelle Ziel, die Hand, den Modus und die Achse an.
 
-## 3. Standard-Tastenbelegung
-Sie können diese in den Steuerungen unter Punchy Tuning ändern.
+## 3. Standard-Tastenkombinationen
+Sie können diese in den Steuerelementen unter „Punchy Tuning“ ändern.
 
 Navigation
-* Kontext umschalten: `INSERT` (Einfügen)
-* Spezifität umschalten: `PAGE UP` (Bild auf)
-* Art oder Gruppe durchschalten: `HOME` (Pos 1)
-* Hand umschalten: `PAGE DOWN` (Bild ab)
+* Kontext umschalten: `INSERT`
+* Spezifität umschalten: `PAGE UP`
+* Zyklusart oder -typ: `HOME`
+* Hand umschalten: `PAGE DOWN`
 
 Anpassungsmodus
-* Modus durchschalten: `DELETE` (Entf)
-* Achse durchschalten: `END` (Ende)
+* Zyklusmodus: `DELETE`
+* Zyklusachse: `END`
 * Achse direkt setzen: `NUMPAD 4`, `NUMPAD 5`, `NUMPAD 6`
 
-Änderungen anwenden
-* Wert erhöhen: `UP ARROW` (Pfeil nach oben)
-* Wert verringern: `DOWN ARROW` (Pfeil nach unten)
-* `Sprint` halten für 5x Schrittweite
-* `Shift` halten für 0,2x Schrittweite
+Änderungen übernehmen
+* Wert erhöhen: `UP ARROW`
+* Wert verringern: `DOWN ARROW`
+* Halten Sie Sprint für 5x Schritt gedrückt
+* Halten Sie die Umschalttaste für einen 0,2-fachen Schritt gedrückt
 
-Speichern und Zurücksetzen
-* Abstimmung speichern: `F6`
+Speichern und zurücksetzen
+* Tuning speichern: `F6`
 * Aktuelles Ziel zurücksetzen: `R`
 * Aktuelles Ziel spiegeln: `F8`
 
 ## 4. Wie die Kontexte funktionieren
-* ITEM bewegt den Gegenstand.
-* ARM bewegt den Arm und der Gegenstand folgt.
-* ARM MESH bewegt nur das Punchy-Arm-Mesh und bewegt den Gegenstand nicht.
+* ITEM verschiebt das Element.
+* ARM bewegt den Arm und das Objekt folgt ihm.
+* ARM MESH bewegt nur das Punchy-Armnetz und nicht das Element.
 
 ## 5. Wie Spezifität funktioniert
-* GROUP gilt für eine ganze ToolKind oder benutzerdefinierte Gruppe.
-* SPECIFIC gilt nur für den Gegenstand, den Sie halten.
+* GROUP gilt für ein ganzes ToolKind oder eine benutzerdefinierte Gruppe.
+* SPEZIFISCH gilt nur für den Artikel, den Sie besitzen.
 * GLOBAL gilt für alles.
 
-Im Modus ARM SPECIFIC ändert das Drücken von `HOME` die `armKind` für den gehaltenen Gegenstand.
+Im ARM SPECIFIC-Modus ändert das Drücken von `HOME` den armKind für das gehaltene Element.
 
-## 6. Speichern und Exportieren
+## 6. Speichern und exportieren
 Drücken Sie `F6`, um zu speichern in:
-`config/punchy/punchy_tuning.json`
+ `config/punchy/punchy_tuning.json`
 
-Punchy erstellt auch:
-`config/punchy/creator_tuning_helper.json`
+Punchy erstellt außerdem:
+ `config/punchy/creator_tuning_helper.json`
 
-Diese Hilfsdatei enthält nur `item` und `itemSpecific` Änderungen. Sie können sie in eine Ressourcenpaket-Kompatibilitätsdatei einfügen.
+Diese Hilfsdatei enthält nur die Änderungen `item` und `itemSpecific`. Sie können es in eine Ressourcenpaket-Kompatibilitätsdatei einfügen.
 
-Wenn Sie Arm-Mesh bearbeitet haben, kopieren Sie diese Teile aus `punchy_tuning.json`.
+Wenn Sie das Armnetz bearbeitet haben, kopieren Sie diese Teile aus `punchy_tuning.json` .
 
 ## 7. Tipps
-* Verwenden Sie `F3 + T`, um Ressourcenpakete nach dem Bearbeiten von JSON neu zu laden.
-* Der Pivot-Modus wirkt sich nur auf Gegenstandstransformationen aus.
+* Verwenden Sie `F3 + T`, um Ressourcenpakete nach der Bearbeitung von JSON neu zu laden.
+* Der Pivot-Modus wirkt sich nur auf Elementtransformationen aus.
 * Der Text auf dem Bildschirm ist der beste Weg, um zu bestätigen, was Sie bearbeiten.

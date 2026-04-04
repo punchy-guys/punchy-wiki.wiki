@@ -1,26 +1,27 @@
 <a name="idtop"></a>
-<table align="center"><tr><!-- NAVIGATION BAR -->
-        <td align="center"><!-- PREVIOUS PAGE -->
-                <a href="Punchy!-Model-Parts-Guide-DE-DE">
-                <img height="30px" src="https://psop.uk/wi-l" alt="Previous page" title="Previous page"></a></td>
-        <td align="center"><!-- HOME -->
-                <a href="Home">
-                <img height="30px" src="https://psop.uk/wi-h" alt="Home" title="Home"></a></td>
-        <td align="center"><!-- NEXT PAGE -->
-                <a href="Home">
-                <img height="30px" src="https://psop.uk/wi-r" alt="Next page" title="Next page"></a></td>
-</tr></table>
-<br>
-# Ressourcenpaket-Modelle und Geo-Mapping
 
-Diese Seite behandelt nur Geo-Mapping. Für Modellteile verwenden Sie den Modellteile-Leitfaden.
+<div align="center">
+<table>
+<tr>
+<td align="center"><a href="Home">🏠</a></td>
+<td align="center"><a href="#idtop">⬆️</a></td>
+<td align="center"><a href="Punchy!-Model-Parts-Guide-DE-DE">⬅️</a></td>
+<td align="center"><a href="Bucket-Creatures-Physics-Wiki-Model-Parts-DE-DE">➡️</a></td>
+</tr>
+</table>
+</div>
 
-## Was dies tut
-Punchy kann Gegenstände auf Bedrock-Geo-Modelle aus Ihrem Paket abbilden (mappen), damit sie gerendert und animiert werden können.
+<a name="idtop"> </a>
+# Ressourcenpaketmodelle und Geokartierung
+
+Auf dieser Seite wird nur die Geokartierung behandelt. Für Modellteile verwenden Sie die Anleitung zu Modellteilen.
+
+## Was das bewirkt
+Punchy kann Elemente Bedrock-Geomodellen aus Ihrem Paket zuordnen, sodass sie gerendert und animiert werden können.
 
 ## Dateien und Ordner
 Platzieren Sie Dateien wie folgt:
-```
+ ```
 your-resourcepack/
   assets/
     <namespace>/
@@ -30,22 +31,22 @@ your-resourcepack/
         my_item.geo.json
 ```
 
-Hinweise
-* Die Map-Datei kann jeden Namen haben, der auf `rp_geo_map.json` endet.
-* Die Datei muss sich innerhalb von `assets/<namespace>/punchy/` befinden.
+Notizen
+* Die Map-Datei kann einen beliebigen Namen haben, der mit `rp_geo_map.json` endet.
+* Die Datei muss sich in `assets/<namespace>/punchy/` befinden.
 
-## Mapping-Format
-Verwenden Sie `geo` innerhalb von `mappings`.
+## Zuordnungsformat
+Verwenden Sie `geo` innerhalb von `mappings` .
 
 Zielformat
 * `namespace:item/<item_id>`
 * Beispiel `minecraft:item/diamond_sword`
 
-Geo-Format
+Geoformat
 * Beispiel `mymod:geo/diamond_sword.geo.json`
 
 Beispiel
-```json
+ ```json
 {
   "mappings": [
     {
@@ -56,14 +57,14 @@ Beispiel
 }
 ```
 
-## Bedingtes Mapping durch Verzauberung
-Sie können das Geo-Modell austauschen, wenn der Gegenstand eine Verzauberung hat.
+## Bedingte Zuordnung durch Enchant
+Sie können das Geomodell austauschen, wenn der Gegenstand verzaubert ist.
 Verwenden Sie `require_enchant` mit der vollständigen ID.
 
-Die Reihenfolge ist wichtig. Setzen Sie den spezifischsten Eintrag zuerst.
+Ordnung ist wichtig. Geben Sie den spezifischsten Eintrag zuerst ein.
 
 Beispiel
-```json
+ ```json
 {
   "mappings": [
     {
@@ -79,6 +80,6 @@ Beispiel
 }
 ```
 
-## Animations-Tipp
-Verwenden Sie `customAnimation` in der Kompatibilitäts-JSON, um Angriffs-, Abbau-, Verwendungs- und Ruheclips (Idle) auszuwählen.
-Knochennamen im Modell müssen mit den Clip-Knochen übereinstimmen.
+## Animationstipp
+Verwenden Sie `customAnimation` in kompatiblem JSON, um Angriffs-, Mining-, Verwendungs- und Leerlaufclips auszuwählen.
+Die Bone-Namen im Modell müssen mit den Clip-Bones übereinstimmen.

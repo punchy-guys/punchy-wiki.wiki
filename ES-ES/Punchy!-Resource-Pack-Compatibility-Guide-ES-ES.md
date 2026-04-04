@@ -1,75 +1,69 @@
 <a name="idtop"></a>
-<table align="center"><tr><!-- NAVIGATION BAR -->
-        <td align="center"><!-- PREVIOUS PAGE -->
-                <a href="Home">
-                <img height="30px" src="https://psop.uk/wi-l" alt="Previous page" title="Previous page"></a></td>
-        <td align="center"><!-- HOME -->
-                <a href="Home">
-                <img height="30px" src="https://psop.uk/wi-h" alt="Home" title="Home"></a></td>
-        <td align="center"><!-- NEXT PAGE -->
-                <a href="Punchy!-Mod-Debug-Position-ES-ES">
-                <img height="30px" src="https://psop.uk/wi-r" alt="Next page" title="Next page"></a></td>
-</tr></table>
-<br>
 
-# Guía de Compatibilidad para Paquetes de Recursos
+<div align="center">
+<table>
+<tr>
+<td align="center"><a href="Home">🏠</a></td>
+<td align="center"><a href="#idtop">⬆️</a></td>
+<td align="center"><a href="Home">⬅️</a></td>
+<td align="center"><a href="Punchy!-Mod-Debug-Position-ES-ES">➡️</a></td>
+</tr>
+</table>
+</div>
 
-Cómo los creadores de paquetes de recursos pueden anular las transformaciones de ítems y brazos solo cuando Punchy está activo.
+<a name="idtop"> </a>
+# Guía de compatibilidad del paquete de recursos
 
-Punchy te permite enviar datos de ajuste (tuning) dentro de un paquete de recursos. Se carga y descarga automáticamente con el paquete, por lo que puedes arreglar ítems flotantes, brazos desalineados y casos especiales sin tocar la configuración del mod.
+Esta guía muestra cómo enviar ajustes de Punchy dentro de un paquete de recursos. El paquete se carga y descarga con Punchy, por lo que puedes arreglar las posiciones de los elementos y los brazos sin tocar la configuración del mod.
 
-## Dónde colocar los archivos de compatibilidad
-
-Dentro de tu paquete de recursos:
-```
-tu-paquete-de-recursos/
+## Dónde colocar archivos compatibles
+Dentro de su paquete de recursos:
+ ```
+your-resourcepack/
   pack.mcmeta
   assets/
     minecraft/
       punchy/
         compat/
-          <cualquier_nombre>.json
+          <any_name>.json
 ```
+Punchy carga cada JSON dentro de `assets/minecraft/punchy/compat/`.
 
-Punchy carga todos los archivos JSON dentro de `assets/minecraft/punchy/compat/`.
-
-## Orden de carga y capas
-
-Punchy aplica los ajustes en este orden:
-1. Valores predeterminados base del mod
+## Cargar orden
+Punchy aplica el ajuste en este orden:
+1. Modificaciones predeterminadas
 2. Tu configuración local `config/punchy/punchy_tuning.json`
-3. Todos los archivos de compatibilidad de los paquetes de recursos
+3. Compatibilidad de archivos de paquetes de recursos
 
-Dentro de cada archivo, el orden de anulación es:
+Dentro de cada archivo, el orden es:
 1. `globalItem` y `globalArm`
-2. grupos de ítems
-3. `itemSpecific`
+2. `item` grupos
+3.`itemSpecific`
 
-Las capas posteriores anulan a las anteriores.
+Las capas posteriores anulan las anteriores.
 
-## Flujo de trabajo rápido con la herramienta de ajuste en el juego
+## Flujo de trabajo rápido con la herramienta de ajuste
+1. Ejecute `/punchy debugposition`.
+2. Utilice las teclas de sintonización para mover objetos y brazos.
+3. Presione `F6` para guardar.
+4. Copie desde `config/punchy/creator_tuning_helper.json` a su archivo de compatibilidad.
 
-No necesitas escribir JSON a mano.
-1. Habilita el modo de depuración con `/punchy debugposition`.
-2. Usa las combinaciones de teclas de ajuste para mover ítems y brazos en tiempo real.
-3. Presiona `F6` para guardar.
-4. Copia desde `config/punchy/creator_tuning_helper.json` a tu archivo de compatibilidad.
-
-Importante: `creator_tuning_helper.json` solo exporta `item` e `itemSpecific`. Si ajustas `armMesh` o las secciones proxy, copia esas partes de `config/punchy/punchy_tuning.json`.
+Nota
+ `creator_tuning_helper.json` solo exporta `item` y `itemSpecific`.
+Si editas `armMesh`, cópialo de `config/punchy/punchy_tuning.json`.
 
 ## Descripción general de la estructura JSON
-
-Claves de nivel superior que puedes usar:
-* `customGroups` para alias
-* `globalItem` y `globalArm`
-* `item` para ajuste de grupos
-* `itemSpecific` para ajuste por ítem
-* `armMesh` para la malla del brazo de Punchy solamente
+Teclas de nivel superior:
+*`customGroups`
+*`globalItem`, `globalArm`
+*`item`
+*`emptyHand`
+*`itemSpecific`
+*`armMesh`
 
 ### Grupos personalizados
-
-Usa `customGroups` para definir alias que puedes referenciar dentro de `item`.
-```json
+Utilice alias que pueda reutilizar en `item`.
+ ```json
 {
   "customGroups": [
     {
@@ -83,9 +77,8 @@ Usa `customGroups` para definir alias que puedes referenciar dentro de `item`.
 }
 ```
 
-### Ajuste global
-
-```json
+### Sintonización global
+ ```json
 {
   "globalItem": {
     "right": { "offY": -0.02 },
@@ -98,10 +91,9 @@ Usa `customGroups` para definir alias que puedes referenciar dentro de `item`.
 }
 ```
 
-### Ajuste de grupo
-
-Se aplica a todos los ítems de un `ToolKind` o un nombre de grupo personalizado.
-```json
+### Sintonización grupal
+Se aplica a un tipo de herramienta o a un nombre de grupo personalizado.
+ ```json
 {
   "item": {
     "SWORD": {
@@ -128,10 +120,9 @@ Se aplica a todos los ítems de un `ToolKind` o un nombre de grupo personalizado
 }
 ```
 
-### Ajuste específico de ítem
-
-Se aplica a un solo ID de ítem.
-```json
+### Ajuste específico del artículo
+Se aplica a una identificación de artículo.
+ ```json
 {
   "itemSpecific": {
     "minecraft:diamond_sword": {
@@ -148,10 +139,25 @@ Se aplica a un solo ID de ítem.
 }
 ```
 
-### Ajuste de la malla del brazo
+### Manos vacías
+Se utiliza cuando la mano está vacía.
+ ```json
+{
+  "emptyHand": {
+    "armTransforms": {
+      "right": { "rotZ": 3.0 },
+      "left": { "rotZ": -3.0 }
+    },
+    "customAnimation": [
+      { "type": "attack", "var_1": "punch_air_1", "var_2": "punch_air_2" }
+    ]
+  }
+}
+```
 
-Esto mueve solo la malla del brazo de Punchy y no mueve el ítem.
-```json
+### Malla de brazo
+Mueve solo la malla del brazo Punchy. No mueve el artículo.
+ ```json
 {
   "armMesh": {
     "global": {
@@ -162,55 +168,64 @@ Esto mueve solo la malla del brazo de Punchy y no mueve el ítem.
 }
 ```
 
-## Referencia de campos de pose
+## Campos de pose
+ `transforms` y `armTransforms` utilizan estos campos.
 
-`transforms`, `armTransforms` y los bloques proxy usan esta forma.
-
-Transformaciones de ítem:
+El artículo se transforma
 * `scale`, `offX`, `offY`, `offZ`
 * `rotX`, `rotY`, `rotZ`
 * `pivotX`, `pivotY`, `pivotZ`
-* `physics` se puede usar por lado
+* `physics` se puede configurar por lado
 
-Transformaciones de brazo:
+El brazo se transforma
 * `scale`, `offX`, `offY`, `offZ`
 * `rotX`, `rotY`, `rotZ`
-* `pivot` es ignorado para brazos
-
-Transformaciones proxy:
-* `scale`, `offX`, `offY`, `offZ`
-* `rotX`, `rotY`, `rotZ`
+*`pivot` se ignora para armas
 
 ## Opciones de física
+Puede configurar la física en un grupo o en un elemento específico.
+El valor puede ser:
+* Una cadena como `FULL_PENDULUM`
+* Un objeto con `name` y campos de ajuste
+* Una lista de objetos. Punchy usa el primero válido
 
-Puedes establecer la física en un grupo o entrada específica. El valor puede ser:
-* una cadena como `FULL_PENDULUM`
-* un objeto con `name` y campos de ajuste
-* una lista de objetos, Punchy usa el primero válido
+Campos de física
+* `name` uno de `NONE`, `FULL_PENDULUM`, `FORWARD_PENDULUM`
+* `limitDeg`, `limitDegUp`, `limitDegDown`, `force`, `speed`, `cameraSens`, `gravity`, `motionSens`, `invert` , `handSpace` , `enableCreaturePhysics`
 
-Campos de física:
-* `name`: uno de `NONE`, `FULL_PENDULUM`, `FORWARD_PENDULUM`
-* `limitDeg`, `force`, `speed`, `cameraSens`, `gravity`, `motionSens`, `invert`
+Notas
+* `limitDegUp` y `limitDegDown` te permiten fijar el tono para subir y bajar.
+* `handSpace: true` aplica el péndulo antes de la rotación del elemento.
+* `enableCreaturePhysics: false` desactiva el movimiento dentro de los cubos de criaturas.
 
-## Listas de ToolKind
+## Listas de tipos de herramientas
+Reglas de bloqueo
+* Los bloques de cubos completos siempre usan `FULL_BLOCK`.
+* Otros bloques pueden usar `BUILDING_BLOCKS`, `COLORED_BLOCKS`, `NATURAL_BLOCKS` o `FUNCTIONAL_BLOCKS` si la etiqueta básica coincide.
+* Si nada coincide, Punchy usa `BLOCK`.
 
-Tipos de ítems para `item` e `itemSpecific.kind`:
-`AXE`, `PICKAXE`, `HOE`, `SWORD`, `SHOVEL`, `SHIELD`, `BLOCK`, `CHEST`, `TORCH`, `LANTERN`,
-`FLOWER_PENDULUM`, `CREATURE_BUCKET`, `MINECART`, `BOAT`, `BUTTON_PLATE`, `TRAPDOOR`,
-`CARPET`, `BED`, `BOW`, `ARROW`, `CROSSBOW`, `SPYGLASS`, `FLINT`, `FOOD`, `SHUBBA_DUCK`,
-`MACE`, `SPEAR`, `TRIDENT`, `FISHING_ROD`, `REDSTONE`, `INGREDIENT`
+Tipos de elementos para `item` y `itemSpecific.kind`
+ ```
+AXE, PICKAXE, HOE, SWORD, SHOVEL, SHIELD, BLOCK, FULL_BLOCK, BUILDING_BLOCKS,
+COLORED_BLOCKS, NATURAL_BLOCKS, FUNCTIONAL_BLOCKS, CHEST, TORCH, LANTERN,
+FLOWER_PENDULUM, CREATURE_BUCKET, MINECART, BOAT, BUTTON_PLATE, TRAPDOOR,
+BUCKET, CARPET, BED, BOW, ARROW, CROSSBOW, SPYGLASS, FLINT, FOOD, SHUBBA_DUCK,
+MACE, SPEAR, TRIDENT, FISHING_ROD, REDSTONE, INGREDIENT
+```
 
-Tipos de brazos para `armKind`:
-`AXE`, `PICKAXE`, `HOE`, `SWORD`, `SHOVEL`, `SHIELD`, `BLOCK`, `BLOCK_DOUBLE`, `FOOD`, `BOW`,
-`BOW_DOUBLE`, `CROSSBOW`, `CROSSBOW_DOUBLE`, `SHUBBA_DUCK`, `MACE`, `SPEAR`, `TRIDENT`,
-`TORCH`, `LANTERN`, `BOAT`, `BUTTON_PLATE`, `TRAPDOOR`, `CARPET`, `BED`, `ARROW`, `SPYGLASS`,
-`FLINT`, `FISHING_ROD`, `REDSTONE`, `INGREDIENT`, `MINECART`, `CREATURE_BUCKET`,
-`FLOWER_PENDULUM`
+Tipos de brazo para `armKind`
+ ```
+AXE, PICKAXE, HOE, SWORD, SHOVEL, SHIELD, BLOCK, FULL_BLOCK, BUILDING_BLOCKS,
+COLORED_BLOCKS, NATURAL_BLOCKS, FUNCTIONAL_BLOCKS, BLOCK_DOUBLE, FOOD, BOW,
+BOW_DOUBLE, CROSSBOW, CROSSBOW_DOUBLE, SHUBBA_DUCK, MACE, SPEAR, TRIDENT,
+TORCH, LANTERN, BOAT, BUTTON_PLATE, TRAPDOOR, CARPET, BED, ARROW, SPYGLASS,
+FLINT, FISHING_ROD, REDSTONE, INGREDIENT, MINECART, CREATURE_BUCKET,
+BUCKET, FLOWER_PENDULUM
+```
 
 ## Notas comunes
-
-* `armKind` permite que un ítem específico use una lógica de brazo diferente a la de su tipo de ítem.
-* `armTransforms` mueve el brazo y el ítem lo sigue.
-* Usa `F3 + T` para recargar paquetes de recursos después de editar archivos JSON.
-* Las animaciones personalizadas se configuran dentro de `customAnimation` y se describen en la guía de animación.
+* `armKind` permite que un elemento use una lógica de armado diferente a la de su tipo de elemento.
+*`armTransforms` mueve el brazo y el objeto lo sigue.
+* Utilice `F3 + T` para recargar paquetes de recursos después de editar JSON.
+* Las animaciones personalizadas están configuradas en `customAnimation` y se describen en la guía de animación.
 * `customGroups` se puede definir en cualquier archivo de compatibilidad y usarse en otro.

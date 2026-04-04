@@ -1,17 +1,18 @@
 <a name="idtop"></a>
-<table align="center"><tr><!-- NAVIGATION BAR -->
-        <td align="center"><!-- PREVIOUS PAGE -->
-                <a href="Punchy!-Model-Parts-Guide-JA-JP">
-                <img height="30px" src="https://psop.uk/wi-l" alt="Previous page" title="Previous page"></a></td>
-        <td align="center"><!-- HOME -->
-                <a href="Home">
-                <img height="30px" src="https://psop.uk/wi-h" alt="Home" title="Home"></a></td>
-        <td align="center"><!-- NEXT PAGE -->
-                <a href="Home">
-                <img height="30px" src="https://psop.uk/wi-r" alt="Next page" title="Next page"></a></td>
-</tr></table>
+
+<div align="center">
+<table>
+<tr>
+<td align="center"><a href="Home">🏠</a></td>
+<td align="center"><a href="#idtop">⬆️</a></td>
+<td align="center"><a href="Punchy!-Model-Parts-Guide-JA-JP">⬅️</a></td>
+<td align="center"><a href="Bucket-Creatures-Physics-Wiki-Model-Parts-JA-JP">➡️</a></td>
+</tr>
+</table>
+</div>
+
 <br>
-# リソースパックモデルと Geo マッピング
+# リソースパックモデルとジオ検討
 
 このページでは、Geo マッピングのみを扱います。モデルパーツについては、モデルパーツガイドを使用してください。
 
