@@ -10,24 +10,24 @@
                 <a href="Punchy!-Model-Parts-Guide-EN-US">
                 <img height="30px" src="https://psop.uk/wi-r" alt="Next page" title="Next page"></a></td>
 </tr></table>
-<br># Sistema de Animacoes Custom e Ajustes
+<br># Custom Animation and Tuning System
 
-Esta pagina mostra como adicionar ou substituir animacoes via resource pack e como chamar usando `customAnimation` e outras definicoes no compat JSON.
+This page shows how to add or replace animations in a resource pack and how to call them from `customAnimation` and other definitions in the compat JSON.
 
-## Arquivos de animacao
-O Punchy carrega:
+## Animation files
+Punchy loads these files.
 
-Primeira pessoa
-* Arquivo base `assets/punchy/animations/player.animation.json`
-* Arquivos do pack `assets/minecraft/punchy/animations/*.animation.json`
+First person animations
+* Base file `assets/punchy/animations/player.animation.json`
+* Pack files `assets/minecraft/punchy/animations/*.animation.json`
 
-Regras de merge
-O Punchy carrega o base primeiro. Depois carrega todos os arquivos do pack e faz merge por nome do clip. Se existir o mesmo nome, o ultimo substitui.
+Merge rules
+Punchy loads the base file first. Then it loads all pack files and merges by clip name. If a later file has the same clip name, it replaces the old one.
 
-Recarregue com `F3 + T` depois de editar.
+Reload with `F3 + T` after changes.
 
-## Usando o bbmodel do Punchy
-Este e o fluxo simples. Voce vai receber o bbmodel e o animation JSON default do Punchy.
+## Using the Punchy bbmodel
+This is the simple flow. You will get the bbmodel and the default animation JSON from Punchy.
 
 Downloads
 ```
@@ -35,44 +35,44 @@ https://github.com/punchy-mod/punchy-wiki/blob/main/player.animation.json
 https://github.com/punchy-mod/punchy-wiki/blob/main/punchy-player.geo.bbmodel
 ```
 
-Notas do bbmodel
-* `right_arm` e `left_arm` sao os bones principais que controlam os bracos do personagem no jogo e executam as animacoes.
-* Dentro deles ficam `itemgrip_right` e `itemgrip_left`, que servem para prender os itens e aplicar as animacoes neles.
-* Esses bones enviam para os meshes dos bracos e dos itens as informacoes de posicao, rotacao e escala.
-* Os cubos 3D do arquivo bbmodel servem apenas como guia visual e nao sao usados dentro do jogo.
+bbmodel notes
+* `right_arm` and `left_arm` are the main bones that control the player arms in-game and run the animations.
+* Inside them, `itemgrip_right` and `itemgrip_left` are used to attach items and animate them.
+* These bones send position, rotation, and scale data to the arm and item meshes.
+* The 3D cubes in the bbmodel are only visual guides and are not used in-game.
 
-1. Abra o bbmodel do Punchy no Blockbench.
-2. Edite ou crie suas animacoes.
-3. Exporte para `.animation.json`.
-4. Coloque em `assets/minecraft/punchy/animations/` no pack.
-5. Use o nome do clip em `customAnimation` ou em `default_animations`.
-6. Recarregue com `F3 + T`.
+1. Open the Punchy bbmodel in Blockbench.
+2. Edit or create your animations.
+3. Export to `.animation.json`.
+4. Put it in `assets/minecraft/punchy/animations/` inside your pack.
+5. Call the clip name in `customAnimation` or in `default_animations`.
+6. Reload with `F3 + T`.
 
-Notas
-* Mantenha os mesmos nomes de ossos.
-* Se o clip ja existir, seu arquivo substitui.
+Notes
+* Keep the same bone names.
+* If a clip name already exists, your file replaces it.
 
-## Entradas de customAnimation
-Voce pode usar `customAnimation` em `item`, `itemSpecific` ou `emptyHand`.
-O campo `type` nao liga para maiusculas e ignora espacos, hifens e underlines.
+## customAnimation entries
+You can use `customAnimation` inside `item`, `itemSpecific`, or `emptyHand`.
+The `type` field is case insensitive and ignores spaces, hyphens, and underscores.
 
-Tipos suportados
-* `attack` usa combo `var_1`, `var_2`, `var_3`
-  * Opcional `critical_hit` para critico
-* `mining` usa `name` ou `var_1` (versao legada)
-* `mining_v2` usa `start`, `looping` e `end` para fases da animacao
-* `useItem` usa `name` ou `var_1`
-* `eating` usa `start`, `looping` e `end` (opcional `skip_blend_in`: true/false)
-* `drinking` usa `start`, `looping` e `end` (opcional `skip_blend_in`: true/false)
-* `spear_charge` usa `stage_1`, `stage_2`, e `stage_3`
-* `hand_in` e `hand_out` tocam na troca de item
-* `falling_on_ground` toca em loop caindo no chao
-* `falling_on_water` toca em loop caindo na agua, volta para ground se faltar
-* `inspect` toca na tecla de inspecao
-* `triggerable` toca em tecla custom
-* `idle` e para item animado
+Supported types
+* `attack` uses combo order `var_1`, `var_2`, `var_3`
+  * Optional `critical_hit` for critical hits
+* `mining` uses `name` or `var_1` (legacy version)
+* `mining_v2` uses `start`, `looping`, and `end` for animation phases
+* `useItem` uses `name` or `var_1`
+* `eating` uses `start`, `looping`, and `end` (optional `skip_blend_in`: true/false)
+* `drinking` uses `start`, `looping`, and `end` (optional `skip_blend_in`: true/false)
+* `spear_charge` uses `stage_1`, `stage_2`, and `stage_3`
+* `hand_in` and `hand_out` play on item swap
+* `falling_on_ground` loops while falling to ground
+* `falling_on_water` loops while falling to water, falls back to ground
+* `inspect` plays on the inspect key
+* `triggerable` plays on a custom key
+* `idle` is for animated item models
 
-Exemplo
+Example
 ```json
 {
   "itemSpecific": {
@@ -93,15 +93,15 @@ Exemplo
 }
 ```
 
-Notas
-* `useItem` e o unico tipo valido de uso. `use` nao funciona.
-* `loop_speed_max` e `loop_speed_ramp` so valem para clips em loop.
-* Se o clip nao existir, o Punchy usa o padrao.
-* So a primeira entrada de cada tipo e usada, exceto `triggerable` que casa pela tecla.
-* Para item renomeado em `itemSpecific`, use `renamed` e uma chave unica com sufixo, por exemplo `minecraft:totem_of_undying#patrick`.
+Important notes
+* `useItem` is the only valid use type. `use` is ignored.
+* `loop_speed_max` and `loop_speed_ramp` work only on looping clips.
+* If the clip does not exist, Punchy uses its default logic.
+* Only the first entry of each type is used, except `triggerable` which matches by key.
+* For renamed item targeting in `itemSpecific`, use `renamed` and a unique key suffix like `minecraft:totem_of_undying#patrick`.
 
-## Animacoes Padrao (default_animations)
-Voce pode definir animacoes padrao para o jogador inteiro diretamente no JSON, sem precisar especificar item a item. Fica no escopo principal do compat:
+## Default Animations (default_animations)
+You can define global default animations for the player directly in the JSON, without specifying item by item. This is placed at the root of the compat file:
 
 ```json
 {
@@ -134,24 +134,24 @@ Voce pode definir animacoes padrao para o jogador inteiro diretamente no JSON, s
 }
 ```
 
-## Sufixos left e right
-Se voce usar `_left` ou `_right`, o Punchy escolhe pela mao que acionou.
-Sem sufixo, ele usa `name`.
-Se o clip tiver `dual_handed`, toca nas duas maos.
+## Left and right suffixes
+If you add `_left` or `_right`, Punchy uses the hand that triggered the action.
+If you do not add suffixes, it uses `name` as is.
+If the chosen clip has `dual_handed`, it plays with both hands.
 
-## Teclas para triggerable
-Exemplos validos
+## Triggerable keys
+Examples of valid keys
 * `G`, `H`, `1`, `0`
-* `F1` ate `F25`
+* `F1` to `F25`
 * `INSERT`, `HOME`, `PAGEUP`, `PAGEDOWN`, `END`
 * `NUMPAD5`, `KP5`, `KEY.KEYPAD.5`
 
-Se houver varias entradas, o Punchy usa a primeira que bate.
+If multiple triggerable entries exist, Punchy uses the first that matches the key.
 
 ## Hold on last frame
-Use `loop` com `hold_on_last_frame` para travar no ultimo frame.
+You can set `loop` to `hold_on_last_frame` to freeze on the last pose.
 
-Exemplo
+Example
 ```json
 {
   "animations": {
@@ -163,21 +163,21 @@ Exemplo
 }
 ```
 
-## Efeitos e timeline
-O Punchy le efeitos de `effects`, `effect`, `events`, `event` e `timeline`.
-Voce pode usar string, array ou objeto. Separe efeitos com ponto e virgula.
+## Effects and timeline
+Punchy reads effects from `effects`, `effect`, `events`, `event`, and `timeline`.
+You can use a string, an array, or an object. Use semicolons to separate multiple effects in one string.
 
-Efeitos comuns
+Common effects
 * `dual_handed`
-* `sync_walk_arms` (use junto com `dual_handed` para manter as duas maos sincronizadas no walk/sprint/sway de camera, com movimento mais leve)
+* `sync_walk_arms` (use with `dual_handed` to keep both arms synchronized during walk/sprint/camera-driven sway, with lighter motion)
 * `disable_tuning`
 * `disable_arm_tuning`
 * `start_mesh_animation`, `loadstart`, `load_start`
-* `left_switch_item_<id>` e `right_switch_item_<id>`
-* `hide_left_switch_item` e `hide_right_switch_item`
+* `left_switch_item_<id>` and `right_switch_item_<id>`
+* `hide_left_switch_item` and `hide_right_switch_item`
 * `hide_item`
 
-Exemplo de timeline
+Timeline example
 ```json
 {
   "animations": {
@@ -191,7 +191,7 @@ Exemplo de timeline
 }
 ```
 
-Exemplo dual hand com walk sincronizado
+Dual-hand sync walk example
 ```json
 {
   "animations": {
@@ -205,9 +205,9 @@ Exemplo dual hand com walk sincronizado
 ```
 
 ## Sound effects
-Voce pode usar `sound_effects` no JSON de animacao.
+You can add `sound_effects` in the animation JSON.
 
-Exemplo
+Example
 ```json
 {
   "animations": {
@@ -221,6 +221,6 @@ Exemplo
 }
 ```
 
-Regras de som
-* O Punchy procura `assets/punchy/sounds/animationssounds/<nome>.ogg`.
-* Se voce adicionar sons novos, inclua `assets/punchy/sounds.json`.son`.
+Sound rules
+* Punchy reads `assets/punchy/sounds/animationssounds/<name>.ogg`.
+* If you add new sound names, include `assets/punchy/sounds.json`.json`.son`.
