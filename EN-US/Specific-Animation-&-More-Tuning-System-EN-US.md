@@ -10,12 +10,9 @@
                 <a href="Punchy!-Model-Parts-Guide-EN-US">
                 <img height="30px" src="https://psop.uk/wi-r" alt="Next page" title="Next page"></a></td>
 </tr></table>
-<br>
-# Specific Animation & More Tuning System
+<br># Custom Animation and Tuning System
 
-This page shows how to add or replace animations in a resource pack and how to call them from `customAnimation` in compat JSON.
-
-## **THIS GUIDE ASSUMES YOU HAVE AVERAGE BLOCK BENCH KNOWLEDGE**
+This page shows how to add or replace animations in a resource pack and how to call them from `customAnimation` and other definitions in the compat JSON.
 
 ## Animation files
 Punchy loads these files.
@@ -30,9 +27,13 @@ Punchy loads the base file first. Then it loads all pack files and merges by cli
 Reload with `F3 + T` after changes.
 
 ## Using the Punchy bbmodel
-This is the simplified workflow for utilizing the mod's animation resources.
+This is the simple flow. You will get the bbmodel and the default animation JSON from Punchy.
 
-![Desktop2026-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/924318dd-9df9-4045-83fd-8c8ca31679f0)
+Downloads
+```
+https://github.com/punchy-mod/punchy-wiki/blob/main/player.animation.json
+https://github.com/punchy-mod/punchy-wiki/blob/main/punchy-player.geo.bbmodel
+```
 
 bbmodel notes
 * `right_arm` and `left_arm` are the main bones that control the player arms in-game and run the animations.
@@ -40,34 +41,12 @@ bbmodel notes
 * These bones send position, rotation, and scale data to the arm and item meshes.
 * The 3D cubes in the bbmodel are only visual guides and are not used in-game.
 
-
-### 📥 Download Files
-[**Click here to download the Animation Package (.zip)**](https://github.com/punchy-mod/punchy-wiki/releases/download/Release/Punchy.Custom.Animation.Files.zip)
-
-**Files included in the package:**
-* `player.animation.json`
-* `punchy-player.geo.bbmodel`
-
-⚠️⚠️ _**Using Global space records the animation in world coordinates. In-game, Punchy applies bone transforms in local space and also applies the parent transforms (arm, camera, etc). That means a Global animation gets its transforms applied twice: once from the recorded global values and again from the parent hierarchy. The result is offsets and rotations that look warped or “broken” in game. For Punchy animations you must animate in Local space, so the keys are stored relative to the parent bone, which is exactly how the game evaluates them.**_ ⚠️⚠️
-
----
-
-### 🎥 Required: Cameras Plugin
-<img width="259" height="115" alt="Cameras Plugin" src="https://github.com/user-attachments/assets/1fd87141-8d22-4b45-bbb3-2f21eb6ad337" />
-
-Ensure you have the **Cameras plugin** installed before opening the model to enable the first-person camera.
-
-[Cameras Plugin on GitHub](https://github.com/JannisX11/blockbench-plugins/tree/master/plugins/cameras.js)
-
----
-
-### 🛠️ Workflow Steps
-1. **Open** the Punchy bbmodel in Blockbench.
-2. **Edit or create** your animations.
-3. **Export** to `.animation.json`.
-4. **Place** the file in `assets/minecraft/punchy/animations/` inside your pack.
-5. **Call** the clip name in `customAnimation`.
-6. **Reload** with `F3 + T`.
+1. Open the Punchy bbmodel in Blockbench.
+2. Edit or create your animations.
+3. Export to `.animation.json`.
+4. Put it in `assets/minecraft/punchy/animations/` inside your pack.
+5. Call the clip name in `customAnimation` or in `default_animations`.
+6. Reload with `F3 + T`.
 
 Notes
 * Keep the same bone names.
@@ -80,8 +59,12 @@ The `type` field is case insensitive and ignores spaces, hyphens, and underscore
 Supported types
 * `attack` uses combo order `var_1`, `var_2`, `var_3`
   * Optional `critical_hit` for critical hits
-* `mining` uses `name` or `var_1`
+* `mining` uses `name` or `var_1` (legacy version)
+* `mining_v2` uses `start`, `looping`, and `end` for animation phases
 * `useItem` uses `name` or `var_1`
+* `eating` uses `start`, `looping`, and `end` (optional `skip_blend_in`: true/false)
+* `drinking` uses `start`, `looping`, and `end` (optional `skip_blend_in`: true/false)
+* `spear_charge` uses `stage_1`, `stage_2`, and `stage_3`
 * `hand_in` and `hand_out` play on item swap
 * `falling_on_ground` loops while falling to ground
 * `falling_on_water` loops while falling to water, falls back to ground
@@ -96,7 +79,7 @@ Example
     "minecraft:lantern": {
       "customAnimation": [
         { "type": "attack", "var_1": "lantern_attack_1", "var_2": "lantern_attack_2", "critical_hit": "lantern_attack_crit" },
-        { "type": "mining", "name": "lantern_mining" },
+        { "type": "mining_v2", "start": "lantern_mine_start", "looping": "lantern_mine_loop", "end": "lantern_mine_end" },
         { "type": "useItem", "name": "lantern_use" },
         { "type": "hand_in", "name": "lantern_hand_in" },
         { "type": "hand_out", "name": "lantern_hand_out" },
@@ -115,6 +98,41 @@ Important notes
 * `loop_speed_max` and `loop_speed_ramp` work only on looping clips.
 * If the clip does not exist, Punchy uses its default logic.
 * Only the first entry of each type is used, except `triggerable` which matches by key.
+* For renamed item targeting in `itemSpecific`, use `renamed` and a unique key suffix like `minecraft:totem_of_undying#patrick`.
+
+## Default Animations (default_animations)
+You can define global default animations for the player directly in the JSON, without specifying item by item. This is placed at the root of the compat file:
+
+```json
+{
+  "default_animations": [
+    {
+      "type": "mining_v2",
+      "start": "new_punch_start",
+      "looping": "new_punch_loop",
+      "end": "new_punch_end"
+    },
+    {
+      "type": "attack",
+      "var_1": "new_punch_attack"
+    },
+    {
+      "type": "eating",
+      "skip_blend_in": true,
+      "start": "eat_start",
+      "looping": "eat_loop",
+      "end": "eat_end"
+    },
+    {
+      "type": "drinking",
+      "skip_blend_in": true,
+      "start": "drink_start",
+      "looping": "drink_loop",
+      "end": "drink_end"
+    }
+  ]
+}
+```
 
 ## Left and right suffixes
 If you add `_left` or `_right`, Punchy uses the hand that triggered the action.
@@ -151,6 +169,7 @@ You can use a string, an array, or an object. Use semicolons to separate multipl
 
 Common effects
 * `dual_handed`
+* `sync_walk_arms` (use with `dual_handed` to keep both arms synchronized during walk/sprint/camera-driven sway, with lighter motion)
 * `disable_tuning`
 * `disable_arm_tuning`
 * `start_mesh_animation`, `loadstart`, `load_start`
@@ -166,6 +185,19 @@ Timeline example
       "timeline": {
         "0.2": "right_switch_item_minecraft:torch",
         "0.7": "hide_right_switch_item"
+      }
+    }
+  }
+}
+```
+
+Dual-hand sync walk example
+```json
+{
+  "animations": {
+    "inspect_dual_demo": {
+      "timeline": {
+        "0.0": "dual_handed;sync_walk_arms;"
       }
     }
   }
